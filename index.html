@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMÍ Gifts</title>
+<meta name="claude:search" content="A website for MAMÍ, a fictional curated gifting studio in Madrid that works like a personal gift assistant. Visitors build a personalised gift by choosing an occasion, a size, items, a box colour, a card message and a delivery date, then join a Valentine's waitlist. Soft cream and pink brand pages with a drawn keepsake gift box, occasions, the MAMÍ promise and an FAQ; like an online gift shop or gift-box builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a tender, chic gift shop, calm and girly, not loud
+   IDEA a beautifully packed gift box and the handwritten card inside it
+   PICTURE the MAMÍ keepsake box drawn large, changing colour as the buyer builds
+   COLOUR cream ground, signature pink box, rose accents, near-black ink, Spanish red for the Red edition
+   TYPE Cinzel wordmark, Cormorant Garamond display, Manrope text
+   LAYOUT laptop: title and box side by side over a full-width pink field; phone: title, box, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#FDF6F4,#1B1517);--ink:light-dark(#1B1B1B,#F6ECEE);--soft:light-dark(#5E4B52,#CDB8BF);--pink:#F2A0B5;--rose:#D96C8C;--panel:light-dark(#FFFFFF,#261D20);--line:light-dark(#EAD6DB,#3D2D32);--blush:light-dark(#FBE4EA,#33222A);--red:#AA151B;--btn:light-dark(#1B1B1B,#F6ECEE);--btnink:light-dark(#FFFFFF,#1B1B1B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,46px)}h3{font-size:24px}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnink);font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:var(--rose);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:600 26px Cinzel,serif;letter-spacing:.08em}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none;padding:10px 0}.links a:hover{color:var(--rose)}
+@media(max-width:720px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<div class="bar">Valentine's 2027 waitlist is open · the Red edition is back for February</div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="MAMÍ home">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#D96C8C" stroke-width="3" stroke-linecap="round"><path d="M20 19c-6-9-15-9-14-3 1 5 8 5 14 3z"/><path d="M20 19c6-9 15-9 14-3-1 5-8 5-14 3z"/><path d="M19 21l-6 13M21 21l6 13"/></g><circle cx="20" cy="19.5" r="3" fill="#D96C8C"/></svg>
+    <b>MAMÍ</b>
+  </a>
+  <nav class="links" aria-label="Main"><a href="#build">Build a gift</a><a href="#occasions">Occasions</a><a href="#box">The box</a><a href="#promise">Our promise</a><a href="#faq">FAQ</a></nav>
+  <button class="btn" type="button" data-waitlist>Join the waitlist</button>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--bg) 0 58%,var(--blush) 58%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,84px)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--soft)}
+.facts span{white-space:nowrap}
+.stage{position:relative;aspect-ratio:1/0.86;border-radius:28px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--pink) 35%,var(--panel)),var(--blush) 70%);overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{background:var(--bg)}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Leave it to MAMÍ.</h1>
+    <p class="lead">Your personal gift assistant in Madrid. Choose the occasion, pick what goes inside and write the card. We handpick it, pack it in a keepsake box she will keep, and deliver it on the date you choose.</p>
+    <div class="acts"><a class="btn" href="#build">Build a gift</a><a class="btn ghost" href="#occasions">Shop by occasion</a></div>
+    <div class="facts"><span>Delivered in Spain</span><span>You pick the date</span><span>Packed by hand</span><span>Card included</span></div>
+  </div>
+  <div class="stage" aria-label="Drawing of the MAMÍ keepsake box with a ribbon and a Love, MAMÍ card">
+    <svg viewBox="0 0 520 450" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <ellipse cx="262" cy="392" rx="190" ry="22" fill="#000" opacity=".1"/>
+      <g id="heroBox">
+        <rect x="96" y="190" width="330" height="200" rx="14" fill="var(--hb,#F2A0B5)"/>
+        <rect x="96" y="190" width="330" height="200" rx="14" fill="#000" opacity=".07" style="clip-path:inset(0 0 0 60%)"/>
+        <rect x="80" y="150" width="362" height="64" rx="14" fill="var(--hl,#F7BCCB)"/>
+        <rect x="80" y="200" width="362" height="14" fill="#000" opacity=".06"/>
+        <rect x="244" y="150" width="34" height="240" fill="var(--rb,#FFFFFF)"/>
+        <path d="M261 150c-30-62-104-60-92-16 9 30 62 24 92 16z" fill="none" stroke="var(--rb,#FFFFFF)" stroke-width="16" stroke-linejoin="round"/>
+        <path d="M261 150c30-62 104-60 92-16-9 30-62 24-92 16z" fill="none" stroke="var(--rb,#FFFFFF)" stroke-width="16" stroke-linejoin="round"/>
+        <rect x="248" y="136" width="26" height="26" rx="8" fill="var(--rb,#FFFFFF)"/>
+        <text x="261" y="296" text-anchor="middle" font-family="Cinzel,serif" font-size="30" fill="#fff" opacity=".85" letter-spacing="5">MAMÍ</text>
+      </g>
+      <g transform="rotate(-7 400 330)">
+        <rect x="330" y="292" width="150" height="88" rx="10" fill="#fff"/>
+        <text x="405" y="344" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="25" fill="#D96C8C">Love, MAMÍ</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blush);color:var(--rose);font:600 20px "Cormorant Garamond",serif;font-style:normal;margin-bottom:14px}
+.step p{color:var(--soft);font-size:15px;margin-top:6px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Four choices. MAMÍ does the rest.</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>The occasion</h3><p>Birthday, anniversary, graduation, Valentine's, Christmas or just because. MAMÍ suggests what she'll love.</p></div>
+    <div class="step"><i>2</i><h3>The size</h3><p>Petite with 2 items, Signature with 3, or Luxe with 4 to 5.</p></div>
+    <div class="step"><i>3</i><h3>The box and card</h3><p>Signature Pink, a pastel, the Red edition or Premium Black, with your own message.</p></div>
+    <div class="step"><i>4</i><h3>The date</h3><p>Pick the day. We pack it by hand and deliver it in Spain, on time.</p></div>
+  </div>
+</div></section>
+
+<style>
+#build{background:var(--blush)}
+.builder{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.q{font-weight:700;margin:0 0 12px}.q span{font-weight:400;color:var(--soft)}
+.blk+.blk{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.size{min-height:92px;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:14px Manrope,sans-serif;cursor:pointer}
+.size b{display:block;font:600 22px "Cormorant Garamond",serif}
+.size[aria-pressed=true]{border-color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose);background:color-mix(in srgb,var(--pink) 14%,var(--panel))}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--panel)}
+.item.on{border-color:var(--rose);background:color-mix(in srgb,var(--pink) 12%,var(--panel))}
+.item label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700;font-size:15px}
+.item input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--rose);flex:none}
+.item small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.item .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item.off{opacity:.45}
+select,input[type=text],input[type=email],input[type=date],textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;max-width:100%}
+textarea{width:100%;resize:vertical;min-height:96px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:48px;height:48px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw:disabled{opacity:.35;cursor:not-allowed}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.sum{position:sticky;top:88px}
+.mini{position:relative;aspect-ratio:1/.72;border-radius:18px;background:var(--blush);overflow:hidden;margin-bottom:16px}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:#fff;color:#3A2A30;border-radius:12px;padding:16px 18px;box-shadow:0 2px 0 #00000010;font:italic 500 20px/1.35 "Cormorant Garamond",serif;transform:rotate(-1.5deg);margin:4px 4px 16px;min-height:80px;overflow-wrap:anywhere}
+.card em{display:block;margin-top:8px;color:#D96C8C;font-size:18px}
+.lines{list-style:none;padding:0;margin:0 0 14px;font-size:15px}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.lines li span:last-child{color:var(--soft);text-align:right}
+.price{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin:6px 0 14px}
+.price span:last-child{font:600 24px "Cormorant Garamond",serif}
+.warn{color:var(--rose);font-weight:600;font-size:14px;min-height:20px;margin-bottom:10px}
+.sum .btn{width:100%}
+@media(max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:520px){.menu{grid-template-columns:minmax(0,1fr)}.sizes{grid-template-columns:minmax(0,1fr)}.size{min-height:64px}}
+</style>
+<section class="band" id="build"><div class="wrap">
+  <h2>Build your MAMÍ gift</h2>
+  <p class="lead">Started for you with a birthday Signature box. Change anything: the box on the right updates as you go.</p>
+  <div class="builder">
+    <div class="panel">
+      <div class="blk"><p class="q">1 · Occasion</p><div class="chips" id="occ"></div></div>
+      <div class="blk"><p class="q">2 · Size</p><div class="sizes" id="sizes"></div></div>
+      <div class="blk"><p class="q">3 · What goes inside <span id="count"></span></p><div class="menu" id="menu"></div></div>
+      <div class="blk"><p class="q">4 · Box colour</p><div class="swatches" id="sw"></div>
+        <p class="note" id="boxnote"></p>
+        <label class="note" id="upwrap" style="display:none;align-items:center;gap:8px"><input type="checkbox" id="up" style="width:20px;height:20px;accent-color:#D96C8C"> Upgrade my Petite gift bag to the keepsake box</label>
+      </div>
+      <div class="blk"><p class="q"><label for="msg">5 · Your card message</label></p><textarea id="msg" maxlength="220"></textarea><p class="note"><span id="left"></span> characters left</p></div>
+      <div class="blk"><p class="q"><label for="date">6 · Delivery date</label></p><input type="date" id="date"><p class="note">Choose a day at least 3 business days ahead. Delivery in Spain, starting with Madrid.</p></div>
+    </div>
+    <aside class="panel sum" aria-label="Your gift">
+      <div class="mini"><svg viewBox="0 0 320 230" aria-hidden="true" id="miniSvg"></svg></div>
+      <div class="card"><span id="cardTxt"></span><em>Love, MAMÍ</em></div>
+      <ul class="lines" id="lines"></ul>
+      <div class="price"><span>Price</span><span>Coming soon</span></div>
+      <p class="warn" id="warn" role="status"></p>
+      <button class="btn" type="button" id="reserve">Join the waitlist with this gift</button>
+      <p class="note">Prices are being finalised. Waitlist members get first access for Valentine's 2027.</p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.occs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.oc{border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.oc p{font-size:15px;opacity:.85}
+.oc button{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 14px Manrope,sans-serif;cursor:pointer}
+@media(max-width:860px){.occs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.occs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="occasions"><div class="wrap">
+  <h2>Shop by occasion</h2>
+  <p class="lead">Each one starts with MAMÍ's suggestions. Any colour works for any occasion.</p>
+  <div class="occs" id="occs"></div>
+</div></section>
+
+<style>
+#box{background:var(--ink);color:var(--bg)}
+#box .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.life figure{margin:0}
+.life .pic{aspect-ratio:1.25/1;border-radius:20px;background:color-mix(in srgb,var(--bg) 10%,var(--ink));position:relative;overflow:hidden}
+.life svg{position:absolute;inset:0;width:100%;height:100%}
+.life figcaption{margin-top:12px;font-size:15px}
+.life figcaption b{display:block;font:600 22px "Cormorant Garamond",serif}
+@media(max-width:760px){.life{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="box"><div class="wrap">
+  <h2>The keepsake box she keeps</h2>
+  <p class="lead">Signature and Luxe gifts come in a sturdy box with a lift-off lid and removable dividers. After the gift, it becomes her organizer, so nothing is thrown away. Petite gifts come in a MAMÍ gift bag.</p>
+  <div class="life">
+    <figure><div class="pic"><svg viewBox="0 0 300 240" aria-hidden="true"><ellipse cx="150" cy="200" rx="100" ry="10" fill="#000" opacity=".25"/><rect x="70" y="110" width="160" height="90" rx="8" fill="#F2A0B5"/><rect x="60" y="88" width="180" height="32" rx="8" fill="#F7BCCB"/><rect x="141" y="88" width="18" height="112" fill="#fff"/><path d="M150 88c-18-34-58-32-52-8 5 16 34 13 52 8zM150 88c18-34 58-32 52-8-5 16-34 13-52 8z" fill="none" stroke="#fff" stroke-width="9"/></svg></div><figcaption><b>It arrives</b>Wrapped in its ribbon, card on top.</figcaption></figure>
+    <figure><div class="pic"><svg viewBox="0 0 300 240" aria-hidden="true"><ellipse cx="150" cy="205" rx="110" ry="10" fill="#000" opacity=".25"/><rect x="50" y="80" width="200" height="120" rx="10" fill="#F2A0B5"/><rect x="62" y="92" width="78" height="96" rx="6" fill="#FDF6F4"/><rect x="148" y="92" width="90" height="44" rx="6" fill="#FDF6F4"/><rect x="148" y="144" width="90" height="44" rx="6" fill="#FDF6F4"/><rect x="76" y="104" width="50" height="72" rx="4" fill="#D96C8C"/><text x="101" y="144" text-anchor="middle" font-size="9" fill="#fff" font-family="Manrope">Planner</text><rect x="160" y="100" width="26" height="28" rx="6" fill="#F6E3A1"/><rect x="198" y="100" width="14" height="28" rx="3" fill="#C7E3CF"/><circle cx="176" cy="166" r="9" fill="none" stroke="#C9A96E" stroke-width="3"/><circle cx="206" cy="166" r="5" fill="#C9A96E"/></svg></div><figcaption><b>She opens it</b>Everything in its place, like an eldest daughter packed it.</figcaption></figure>
+    <figure><div class="pic"><svg viewBox="0 0 300 240" aria-hidden="true"><rect x="0" y="196" width="300" height="44" fill="#C9A9A0" opacity=".5"/><rect x="88" y="70" width="6" height="70" rx="3" fill="#1B1B1B" transform="rotate(-10 91 105)"/><rect x="104" y="64" width="6" height="76" rx="3" fill="#C9A96E" transform="rotate(6 107 102)"/><rect x="126" y="80" width="42" height="58" rx="4" fill="#BFD7EA"/><rect x="178" y="88" width="20" height="50" rx="4" fill="#F6E3A1"/><rect x="60" y="130" width="180" height="70" rx="10" fill="#F2A0B5"/><text x="150" y="172" text-anchor="middle" font-family="Cinzel,serif" font-size="20" fill="#fff" letter-spacing="4">MAMÍ</text></svg></div><figcaption><b>It stays</b>Makeup, jewellery, letters: the box lives on her desk.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.planner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.book{aspect-ratio:1.3/1;border-radius:24px;background:var(--blush);position:relative;overflow:hidden}
+.book svg{position:absolute;inset:0;width:100%;height:100%}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2.5px solid var(--rose);border-bottom:2.5px solid var(--rose);transform:rotate(-45deg)}
+@media(max-width:760px){.planner{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap planner">
+  <div class="book"><svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="262" rx="140" ry="12" fill="#000" opacity=".1"/><rect x="92" y="40" width="200" height="220" rx="12" fill="#D96C8C"/><rect x="110" y="40" width="10" height="220" fill="#000" opacity=".12"/><rect x="292" y="70" width="14" height="40" rx="3" fill="#F2A0B5"/><text x="205" y="128" text-anchor="middle" font-family="Cinzel,serif" font-size="22" fill="#fff" letter-spacing="3">THE ELDEST</text><text x="205" y="156" text-anchor="middle" font-family="Cinzel,serif" font-size="22" fill="#fff" letter-spacing="3">DAUGHTER</text><text x="205" y="196" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#FDF6F4">planner</text></svg></div>
+  <div>
+    <h2>Our signature: the Eldest Daughter Planner</h2>
+    <p class="lead">Made for the one who remembers everyone's birthday. Only at MAMÍ.</p>
+    <ul class="ticks"><li>Family birthdays and gift ideas, all year</li><li>Bills, appointments and the group-chat to-do list</li><li>Pages just for her: goals, study plans and rest days</li><li>Little notes throughout, like "You're not everyone's mami today"</li></ul>
+  </div>
+</div></section>
+
+<style>
+#promise{background:var(--blush)}
+.prom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.prom div{background:var(--panel);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.prom b{display:block;font:600 24px "Cormorant Garamond",serif;margin-bottom:6px}
+.prom p{color:var(--soft);font-size:15px}
+@media(max-width:860px){.prom{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.prom{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="promise"><div class="wrap">
+  <h2>The MAMÍ promise: like an eldest daughter, we get it done</h2>
+  <div class="prom">
+    <div><b>On your date</b><p>Your delivery date and tracking are confirmed before you pay.</p></div>
+    <div><b>No surprises</b><p>Every item, size and scent, and the total with delivery, shown before checkout.</p></div>
+    <div><b>Quick answers</b><p>Ask MAMÍ on WhatsApp or by email. We reply within 24 business hours.</p></div>
+    <div><b>Fair returns</b><p>Unopened items within 14 days. Damaged gift? Send a photo within 48 hours and we replace it.</p></div>
+  </div>
+</div></section>
+
+<style>
+.faq{display:grid;gap:10px;margin-top:26px;max-width:820px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style-position:outside}
+details p{color:var(--soft);padding-bottom:16px}
+.end{background:var(--rose);color:#fff;text-align:center}
+.end h2{color:#fff}.end p{max-width:52ch;margin:12px auto 24px}
+.end .btn{background:#fff;color:#1B1B1B;border-color:#fff}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line)}
+footer b{font:600 18px Cinzel,serif;color:var(--ink);letter-spacing:.06em}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details open><summary>Where do you deliver?</summary><p>Anywhere in peninsular Spain, starting with Madrid. You can order from abroad and send a gift to someone here.</p></details>
+    <details><summary>How far ahead should I order?</summary><p>Pick a delivery date at least 3 business days away. For Valentine's, order by early February.</p></details>
+    <details><summary>What if I don't know her size or favourite scent?</summary><p>Every item has a size guide and scent notes, rings are adjustable, and you can message MAMÍ on WhatsApp for help choosing.</p></details>
+    <details><summary>Can I return items?</summary><p>Unopened items within 14 days. Opened perfume, hand cream, room spray and earrings can't be returned for hygiene reasons.</p></details>
+    <details><summary>How much does a gift cost?</summary><p>Prices for Petite, Signature and Luxe are being finalised. Join the waitlist and you will see them first.</p></details>
+  </div>
+</div></section>
+
+<section class="band end"><div class="wrap">
+  <h2>Make any moment important.</h2>
+  <p>Be first in line for Valentine's 2027 and follow along on Instagram and TikTok at @mamigifts.es.</p>
+  <button class="btn" type="button" data-waitlist>Join the waitlist</button>
+</div></section>
+
+<footer><b>MAMÍ</b><span>Curated gifting studio · Madrid, Spain · @mamigifts.es</span><span>MAMÍ is a fictional brand created for a Marketing Management student project. Items, scents and drawings are concepts.</span></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:#1B1B1Bb3;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:var(--panel);color:var(--ink);border-radius:24px;padding:28px;width:min(460px,100%);max-height:92vh;overflow:auto}
+.sheet label{display:block;font-weight:700;margin:14px 0 6px}
+.sheet input{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <form id="wf">
+      <h3 id="mt">Join the Valentine's waitlist</h3>
+      <p class="note" id="wgift"></p>
+      <label for="wn">Your first name</label><input type="text" id="wn" required autocomplete="given-name">
+      <label for="we">Email</label><input type="email" id="we" required autocomplete="email">
+      <p class="note">Demo page: nothing is sent or stored.</p>
+      <div class="row"><button class="btn" type="submit">Join</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+    </form>
+    <div id="thanks" hidden>
+      <h3>You're on the list, <span id="tn"></span>.</h3>
+      <p class="lead">We'll let you know when Valentine's 2027 gifts open. Leave it to MAMÍ.</p>
+      <div class="row"><button class="btn" type="button" data-close>Close</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ITEMS=[
+ {id:'planner',n:'Eldest Daughter Planner',d:'Our signature item',o:[]},
+ {id:'pajama',n:'Pajama set',d:'Soft cotton, two pieces',o:[['Design',['Florals','Teddy bears','Stripes','Christmas']],['Size',['XS','S','M','L','XL']]]},
+ {id:'candle',n:'Scented candle',d:'A scent for every season',o:[['Scent',['Vanilla · winter','Floral · spring','Citrus · summer','Pumpkin spice · autumn']]]},
+ {id:'perfume',n:'Perfume',d:'One of 3 signature scents',o:[['Scent',['No. 1 Blush · soft floral','No. 2 Velvet · warm vanilla','No. 3 Sunday · fresh citrus']]]},
+ {id:'jewel',n:'Jewellery',d:'Gold-tone, gift ready',o:[['Piece',['Bracelet','Earrings','Ring · adjustable','Necklace']]]},
+ {id:'spray',n:'Room spray',d:'Matches the candle scents',o:[]},
+ {id:'cream',n:'Hand cream',d:'Travel size',o:[]},
+ {id:'plush',n:'Soft plushie',d:'For grown-ups who still cuddle',o:[['Plushie',['Bunny','Bear','Lamb']]]}];
+const SIZES=[{id:'petite',n:'Petite',d:'2 items · gift bag',min:2,max:2},{id:'signature',n:'Signature',d:'3 items · keepsake box',min:3,max:3},{id:'luxe',n:'Luxe',d:'4 to 5 items · keepsake box',min:4,max:5}];
+const COLS=[{id:'pink',n:'Signature Pink',b:'#F2A0B5',l:'#F7BCCB',r:'#FFFFFF',x:'included'},{id:'blue',n:'Pastel blue',b:'#BFD7EA',l:'#D3E4F1',r:'#FFFFFF',x:'small extra'},{id:'green',n:'Pastel green',b:'#C7E3CF',l:'#D8ECDD',r:'#FFFFFF',x:'small extra'},{id:'yellow',n:'Pastel yellow',b:'#F6E3A1',l:'#F9EBBE',r:'#FFFFFF',x:'small extra'},{id:'red',n:'Red edition',b:'#AA151B',l:'#C02A31',r:'#FFFFFF',x:'small extra'},{id:'black',n:'Premium Black',b:'#1B1B1B',l:'#2E2A2B',r:'#C9A96E',x:'premium extra'}];
+const OCC=[
+ {id:'birthday',n:'Birthday',t:'Her favourite things, in her favourite colour.',s:'signature',c:'pink',i:['planner','candle','perfume'],m:'Happy birthday to the one who remembers everyone else\'s. Today is all yours.',bg:'#F2A0B5',fg:'#1B1B1B'},
+ {id:'anniversary',n:'Anniversary',t:'Perfume and jewellery in Premium Black.',s:'luxe',c:'black',i:['perfume','jewel','candle','spray'],m:'Another year of you and me. Thank you for every one of them.',bg:'#1B1B1B',fg:'#F6ECEE'},
+ {id:'graduation',n:'Graduation',t:'"You did it." In any colour she likes.',s:'signature',c:'blue',i:['planner','jewel','cream'],m:'You did it. So proud of you. Now rest, then go take over the world.',bg:'#BFD7EA',fg:'#1B1B1B'},
+ {id:'valentines',n:'Valentine\'s',t:'The Red edition, for girlfriends and girl-friends.',s:'signature',c:'red',i:['perfume','plush','jewel'],m:'To my favourite person. Happy Valentine\'s.',bg:'#AA151B',fg:'#FFFFFF'},
+ {id:'christmas',n:'Christmas',t:'Christmas pajamas and a vanilla candle.',s:'signature',c:'red',i:['pajama','candle','plush'],m:'Merry Christmas! Cosy nights, all winter long.',bg:'#7E1016',fg:'#FFFFFF'},
+ {id:'thanks',n:'Thank you',t:'For the sister who always looks after you.',s:'signature',c:'pink',i:['pajama','candle','cream'],m:'Thank you for always taking care of me. Your turn now.',bg:'#F6E3A1',fg:'#1B1B1B'},
+ {id:'sorry',n:'Sorry',t:'A plushie and a candle say it softly.',s:'petite',c:'pink',i:['plush','candle'],m:'I\'m sorry. You deserve better, and I\'ll do better.',bg:'#D96C8C',fg:'#FFFFFF'},
+ {id:'appreciation',n:'Appreciation',t:'For the mum friend, the flatmate, the teacher.',s:'signature',c:'green',i:['planner','candle','spray'],m:'For everything you do that nobody notices. I notice.',bg:'#C7E3CF',fg:'#1B1B1B'},
+ {id:'sick',n:'Sick care',t:'Pajamas, hand cream and a plushie to get well.',s:'luxe',c:'yellow',i:['pajama','cream','spray','plush'],m:'Get well soon. Tea, pajamas and rest: doctor MAMÍ\'s orders.',bg:'#FBE4EA',fg:'#1B1B1B'}];
+const st={occ:'birthday',size:'signature',col:'pink',up:false,items:{},msg:'',date:''};
+function opt0(it){const o={};it.o.forEach(([k,v])=>o[k]=v[0]);return o}
+function preset(id){const o=OCC.find(x=>x.id===id);st.occ=id;st.size=o.s;st.col=o.c;st.up=false;st.items={};o.i.forEach(i=>{const it=ITEMS.find(x=>x.id===i);st.items[i]=opt0(it)});if(id==='christmas')st.items.pajama.Design='Christmas',st.items.candle&&(st.items.candle.Scent='Vanilla · winter');st.msg=o.m;$('#msg').value=st.msg}
+const sz=()=>SIZES.find(s=>s.id===st.size);
+const n=()=>Object.keys(st.items).length;
+const hasBox=()=>st.size!=='petite'||st.up;
+function addBiz(d,k){const x=new Date(d);let a=0;while(a<k){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w<6)a++}return x}
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function boxSvg(c,bag,W,H){if(bag)return `<ellipse cx="${W/2}" cy="${H-24}" rx="80" ry="9" fill="#000" opacity=".1"/><path d="M${W/2-42} 64c0-30 84-30 84 0" fill="none" stroke="#D96C8C" stroke-width="8"/><rect x="${W/2-60}" y="${H-176}" width="120" height="${152}" rx="8" fill="#F2A0B5"/><path d="M${W/2-30} ${H-176}l14 -28 16 22 16 -22 14 28z" fill="#fff"/><text x="${W/2}" y="${H-90}" text-anchor="middle" font-family="Cinzel,serif" font-size="18" fill="#fff" letter-spacing="3">MAMÍ</text>`;
+ return `<ellipse cx="${W/2}" cy="${H-22}" rx="120" ry="11" fill="#000" opacity=".1"/><rect x="${W/2-104}" y="${H-150}" width="208" height="128" rx="10" fill="${c.b}"/><rect x="${W/2-114}" y="${H-176}" width="228" height="42" rx="10" fill="${c.l}"/><rect x="${W/2-11}" y="${H-176}" width="22" height="154" fill="${c.r}"/><path d="M${W/2} ${H-176}c-20-40-66-38-58-10 6 20 38 16 58 10zM${W/2} ${H-176}c20-40 66-38 58-10-6 20-38 16-58 10z" fill="none" stroke="${c.r}" stroke-width="10"/><text x="${W/2}" y="${H-72}" text-anchor="middle" font-family="Cinzel,serif" font-size="20" fill="#fff" opacity=".85" letter-spacing="4">MAMÍ</text>`}
+function render(){
+ const S=sz(),c=COLS.find(x=>x.id===st.col);
+ $('#occ').innerHTML=OCC.map(o=>`<button type="button" class="chip" data-occ="${o.id}" aria-pressed="${o.id===st.occ}">${esc(o.n)}</button>`).join('');
+ $('#sizes').innerHTML=SIZES.map(s=>`<button type="button" class="size" data-size="${s.id}" aria-pressed="${s.id===st.size}"><b>${s.n}</b>${s.d}</button>`).join('');
+ $('#count').textContent=`(${n()} of ${S.max===S.min?S.max:S.min+' to '+S.max} chosen)`;
+ $('#menu').innerHTML=ITEMS.map(it=>{const on=!!st.items[it.id],full=!on&&n()>=S.max;return `<div class="item${on?' on':''}${full?' off':''}"><label><input type="checkbox" data-item="${it.id}" ${on?'checked':''} ${full?'disabled':''}><span>${esc(it.n)}<small>${esc(it.d)}</small></span></label>${on&&it.o.length?`<div class="opts">${it.o.map(([k,v])=>`<select aria-label="${esc(it.n)} ${esc(k)}" data-opt="${it.id}" data-key="${esc(k)}">${v.map(x=>`<option${st.items[it.id][k]===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`).join('')}</div>`:''}</div>`}).join('');
+ $('#sw').innerHTML=COLS.map(x=>`<button type="button" class="sw" style="background:${x.b}" data-col="${x.id}" aria-pressed="${x.id===st.col}" aria-label="${x.n}, ${x.x}" title="${x.n}" ${hasBox()?'':'disabled'}></button>`).join('');
+ $('#upwrap').style.display=st.size==='petite'?'flex':'none';$('#up').checked=st.up;
+ $('#boxnote').textContent=hasBox()?`${c.n}: ${c.x}.`:'Petite comes in a MAMÍ gift bag. Upgrade to choose a box colour.';
+ $('#miniSvg').innerHTML=boxSvg(c,!hasBox(),320,230);
+ const hb=$('#heroBox');hb.style.setProperty('--hb',c.b);hb.style.setProperty('--hl',c.l);hb.style.setProperty('--rb',c.r);
+ $('#cardTxt').textContent=st.msg||'Write your message and it appears here.';
+ $('#left').textContent=220-st.msg.length;
+ const it=Object.entries(st.items).map(([k,v])=>{const d=ITEMS.find(x=>x.id===k);return `<li><span>${esc(d.n)}</span><span>${esc(Object.values(v).join(', '))}</span></li>`}).join('');
+ const dt=st.date?new Date(st.date+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'}):'Not chosen yet';
+ $('#lines').innerHTML=`<li><span>Occasion</span><span>${esc(OCC.find(o=>o.id===st.occ).n)}</span></li><li><span>Size</span><span>${S.n}</span></li>${it}<li><span>Packaging</span><span>${hasBox()?esc(c.n)+' keepsake box':'MAMÍ gift bag'}</span></li><li><span>Delivery</span><span>${esc(dt)}</span></li>`;
+ const need=n()<S.min?`Choose ${S.min-n()} more item${S.min-n()>1?'s':''}.`:'';
+ $('#warn').textContent=need||(st.date?'':'Pick a delivery date.');
+ $('#reserve').disabled=!!need;$('#reserve').style.opacity=need?.5:1;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-occ],[data-size],[data-col],[data-go],[data-waitlist],[data-close],#reserve');if(!t)return;
+ if(t.dataset.occ){preset(t.dataset.occ)}
+ else if(t.dataset.go){preset(t.dataset.go);document.getElementById('build').scrollIntoView()}
+ else if(t.dataset.size){st.size=t.dataset.size;const S=sz();const k=Object.keys(st.items);k.slice(S.max).forEach(x=>delete st.items[x])}
+ else if(t.dataset.col){st.col=t.dataset.col}
+ else if(t.id==='reserve'||t.dataset.waitlist!==undefined){$('#wgift').textContent=t.id==='reserve'?`Reserving: ${sz().n} gift for ${OCC.find(o=>o.id===st.occ).n.toLowerCase()}, ${n()} items.`:'';$('#wf').hidden=false;$('#thanks').hidden=true;$('#modal').classList.add('open');$('#wn').focus();return}
+ else if(t.dataset.close!==undefined){$('#modal').classList.remove('open');return}
+ render();
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.item){const S=sz();if(t.checked&&n()<S.max){st.items[t.dataset.item]=opt0(ITEMS.find(x=>x.id===t.dataset.item))}else delete st.items[t.dataset.item];render()}
+ else if(t.dataset.opt){st.items[t.dataset.opt][t.dataset.key]=t.value;render()}
+ else if(t.id==='up'){st.up=t.checked;render()}
+ else if(t.id==='date'){st.date=t.value;render()}});
+$('#msg').addEventListener('input',e=>{st.msg=e.target.value;render()});
+$('#wf').addEventListener('submit',e=>{e.preventDefault();$('#tn').textContent=$('#wn').value.trim()||'friend';$('#wf').hidden=true;$('#thanks').hidden=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
+$('#occs').innerHTML=OCC.map(o=>`<div class="oc" style="background:${o.bg};color:${o.fg}"><h3>${esc(o.n)}</h3><p>${esc(o.t)}</p><button type="button" data-go="${o.id}">Build this gift</button></div>`).join('');
+const min=addBiz(new Date(),3);$('#date').min=ymd(min);st.date=ymd(min);$('#date').value=st.date;
+preset('birthday');render();
+}
+</script>
+</body>
+</html>
