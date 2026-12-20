@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>My MAMÍ · Your MAMÍ account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* My MAMÍ: the private customer area of MAMÍ. Colours, fonts, buttons and header copied from index.html */
+:root{color-scheme:light only;--bg:#FDF6F4;--shell:#FBEDEB;--panel:#FFFFFF;--line:#EFD8D6;--ink:#1B1B1B;--soft:#5E4B52;--petal:#F5C8C8;--pink:#E2A3A3;--rose:#DA6A8A;--blush:#F7D9D7;--hl:#F9D9D7;--mauve:#B97B83;--plum:#3B2329;--red:#AA151B;--deeprose:#B0566F;--gold:#C9A96E;--hi:#FBE3E8;--btn:#1B1B1B;--btnink:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit}
+.band{padding:clamp(32px,4.5vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--btn) 30%,#ffffff66);background:color-mix(in srgb,var(--btn) 90%,transparent);color:var(--btnink);font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #00000014,0 8px 22px #9e2a521a;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff73,0 12px 26px #9e2a5226}
+.btn.ghost{background:color-mix(in srgb,#fff 60%,transparent);color:var(--ink);border-color:color-mix(in srgb,var(--ink) 22%,#ffffff99);box-shadow:inset 0 1px 0 #ffffffb3,0 6px 18px #9e2a5212}
+.btn.rose{background:var(--rose);border-color:var(--rose);box-shadow:0 8px 20px #DA6A8A47}.btn.rose:hover{background:#1B1B1B;border-color:#1B1B1B}
+.btn.sm{min-height:40px;padding:0 18px;font-size:13.5px}
+.btn[disabled]{background:#fff;color:#8C8286;border-color:var(--line);box-shadow:none;cursor:not-allowed;transform:none}
+.lnk{background:none;border:0;padding:0;color:var(--deeprose);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- Banner + header (same as index.html) ---------- */
+.bar{background:var(--red);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px;letter-spacing:.01em}
+.bar a{color:#fff;font-weight:700;margin-left:4px}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:600 26px Cinzel,serif;letter-spacing:.08em}
+.logo i{font:600 12px Cinzel,serif;letter-spacing:.16em;color:var(--rose);font-style:normal;padding:4px 10px;border:1.5px solid var(--hi);border-radius:999px;background:#fff}
+.links{display:flex;gap:4px;margin-left:auto}
+.links button{border:0;background:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.links button:hover{color:var(--rose)}
+.links button[aria-current=page]{background:var(--hi);color:var(--deeprose)}
+.whyt{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px 6px 7px;font:700 13px Manrope,sans-serif;cursor:pointer;color:var(--soft);white-space:nowrap}
+.whyt .sw{width:30px;height:17px;border-radius:999px;background:#E9DCDD;position:relative;transition:background .2s}
+.whyt .sw::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:left .2s}
+.whyt[aria-pressed=true]{border-color:var(--rose);color:var(--deeprose)}.whyt[aria-pressed=true] .sw{background:var(--rose)}.whyt[aria-pressed=true] .sw::after{left:15px}
+.ib{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#ffffffb3;color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none;flex:none}
+.ib:hover{border-color:var(--rose);color:var(--rose)}
+.av{background:var(--petal);font:600 17px Cinzel,serif}
+.mode{background:var(--plum);color:#F6ECEE;font-size:13.5px;text-align:center;padding:8px 16px}
+.mode b{color:var(--gold);font-weight:700}
+.mode button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:6px;font-size:13.5px}
+
+/* ---------- Shared ---------- */
+.view{display:none}.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.eyebrow{font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8C8286}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.sec h2{font-size:32px}
+.soft{color:var(--soft)}.mut{color:#8C8286}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;background:var(--hi);color:var(--deeprose);font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#E8F3EC;color:#2F6B45}
+.row{display:flex;align-items:center;gap:14px}.grow{flex:1}
+.price{font-weight:800;color:var(--red)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.why{display:none;margin:12px 0 0;padding:11px 14px 12px;border-radius:14px;background:linear-gradient(90deg,#FBE3E8,#FDF1F3);border-left:3px solid var(--rose);font-size:13.5px;line-height:1.5;color:#5E3946}
+.why b{display:block;font:700 10.5px Cinzel,serif;letter-spacing:.16em;color:var(--deeprose);margin-bottom:3px}
+.why span{display:block}.why span+span{margin-top:3px}.why em{font-style:normal;font-weight:800;color:#8E3B52}
+body.whyon .why{display:block;animation:fade .25s ease}
+.bx{width:56px;height:44px;border-radius:7px;position:relative;flex:none;background:var(--b);box-shadow:inset 0 11px 0 var(--l),0 3px 8px #8e3b521f}
+.bx::before,.bx::after{content:"";position:absolute;background:var(--r)}
+.bx::before{left:42%;width:16%;top:0;bottom:0}.bx::after{top:38%;height:18%;left:0;right:0}
+.bx.wf{border:1px solid var(--line)}
+.bx.big{width:78px;height:60px;border-radius:9px;box-shadow:inset 0 15px 0 var(--l),0 5px 12px #8e3b5226}
+.bag{flex:none;display:block}
+
+/* ---------- Home ---------- */
+.hero{background:linear-gradient(#F7D9D7eb,#F7D9D7eb),var(--pat) 0 0/72px,#F7D9D7}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,5.4vw,72px)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.occ{background:#fff;border-radius:22px;padding:22px;box-shadow:0 18px 40px #9e2a5217}
+.occ .top{display:flex;gap:18px;align-items:center}
+.cd{flex:none;width:92px;text-align:center;border-right:1px solid var(--line);padding-right:16px}
+.cd b{display:block;font:600 52px/1 Cinzel,serif;color:var(--deeprose)}
+.cd span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8C8286}
+.occ h3{font-size:28px}.occ p{font-size:14px;color:var(--soft);margin-top:4px}
+.occ .sug{margin-top:16px;display:flex;gap:14px;align-items:center;background:var(--shell);border-radius:16px;padding:12px 14px}
+.occ .sug b{display:block;font-size:14.5px}.occ .sug small{display:block;font-size:13px;color:var(--soft)}
+.live{display:flex;gap:16px;align-items:center}
+.live .bar2{display:block;height:6px;border-radius:6px;background:var(--hl);margin-top:10px;overflow:hidden}
+.live .bar2 i{display:block;height:100%;background:var(--rose);border-radius:6px}
+.clubc{background:linear-gradient(135deg,#3B2329f5,#5a3240f0),var(--patg) 0 0/72px,#3B2329;color:#fff;border:0;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;width:100%}
+.clubc .t{font:600 13px Cinzel,serif;letter-spacing:.18em;color:var(--gold)}
+.clubc h3{font:600 30px Cinzel,serif;letter-spacing:.08em;color:#fff}
+.clubc small{color:#E9D3D8;font-size:13.5px}
+.clubc .pts{font:600 34px/1 Cinzel,serif;margin-top:6px}.clubc .pts span{font:700 11px Manrope,sans-serif;letter-spacing:.12em;color:#E9D3D8;margin-left:6px}
+.rec{display:flex;flex-direction:column;gap:10px}
+.rec .for{font-size:12.5px;font-weight:700;color:var(--deeprose)}
+.rec h3{font-size:23px}
+.rec ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
+.rec .because{font-size:13px;background:var(--shell);border-radius:12px;padding:9px 11px;color:var(--soft)}
+.rec .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
+
+/* ---------- Orders ---------- */
+.track{list-style:none;margin:18px 0 6px;padding:0}
+.track li{position:relative;padding:0 0 18px 34px;font-size:14.5px}
+.track li::before{content:"";position:absolute;left:8px;top:8px;bottom:-4px;width:2px;background:var(--line)}
+.track li:last-child::before{display:none}
+.track li::after{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.track li.ok::after{background:var(--rose);border-color:var(--rose);box-shadow:inset 0 0 0 3px #fff}
+.track li.ok::before{background:var(--rose)}
+.track li.now::after{border-color:var(--rose);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #DA6A8A33}}
+.track b{display:block}.track small{color:#8C8286;font-size:13px}
+.surprise{display:flex;gap:12px;align-items:flex-start;background:var(--plum);color:#F6ECEE;border-radius:16px;padding:14px 16px;font-size:14px}
+.surprise b{color:var(--gold);font:600 12.5px Cinzel,serif;letter-spacing:.12em;display:block;margin-bottom:2px}
+.acts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.acts2 button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:700 13.5px Manrope,sans-serif;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.acts2 button:hover{border-color:var(--rose)}
+.acts2 button small{display:block;font-weight:600;color:#8C8286;font-size:12px}
+.ord+.ord{margin-top:16px}
+.ord .hd{display:flex;gap:14px;align-items:center}
+.ord h3{font-size:23px}.ord .meta{font-size:13px;color:#8C8286}
+.again{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.react{margin-top:14px;border-radius:16px;background:var(--shell);padding:14px 16px}
+.react p{font-weight:700;font-size:14.5px}
+.emo{display:flex;gap:10px;margin-top:10px}
+.emo button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;cursor:pointer;font-size:13px;font-weight:700}
+.emo button span{display:block;font-size:26px}
+.emo button:hover{border-color:var(--rose)}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:10px}
+.nps button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font:700 13px Manrope,sans-serif;cursor:pointer}
+.nps button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.npsl{display:flex;justify-content:space-between;font-size:11.5px;color:#8C8286;margin-top:5px}
+.fbok{font-size:14px;color:#2F6B45;font-weight:700;margin-top:10px}
+.empty{text-align:center;padding:34px 20px;border:1.5px dashed var(--pink);border-radius:20px;color:var(--soft)}
+.empty h3{font-size:24px;color:var(--ink);margin-bottom:6px}
+
+/* ---------- People ---------- */
+.per{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.per:hover{border-color:var(--rose)}
+.ini{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:600 20px Cinzel,serif;color:var(--ink);flex:none}
+.per h3{font-size:25px}.per small{font-size:13px;color:#8C8286}.per .nx{font-size:13px;font-weight:700;color:var(--deeprose)}
+.add{border:1.5px dashed var(--pink);background:transparent;color:var(--deeprose);justify-content:center;align-items:center;font-weight:700;font-size:15px;min-height:160px}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cal li:last-child{border-bottom:0}
+.dt{flex:none;width:54px;text-align:center;border-radius:14px;background:var(--shell);padding:6px 0}
+.dt b{display:block;font:600 22px/1.05 Cinzel,serif}.dt span{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--deeprose)}
+.cal .t{font-weight:700;font-size:14.5px}.cal small{display:block;color:#8C8286;font-size:12.5px}
+.bell{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:700 12px Manrope,sans-serif;cursor:pointer;color:#8C8286;white-space:nowrap}
+.bell[aria-pressed=true]{border-color:var(--rose);color:var(--deeprose);background:var(--hi)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.tags span{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--shell);color:var(--soft);font-weight:600}
+.tags span.no{background:#fff;border:1px solid var(--line);text-decoration:line-through;color:#8C8286}
+.consent{font-size:13px;color:#8C8286;display:flex;gap:8px;align-items:flex-start;margin-top:14px}
+
+/* ---------- Club ---------- */
+.tier{position:relative;border-radius:24px;padding:28px 30px;color:#fff;background:linear-gradient(135deg,#3B2329f2,#5a3240f0),var(--patg) 0 0/72px,#3B2329;box-shadow:0 18px 40px #3b232940;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;align-items:center}
+.tier .nm{font:600 13px Cinzel,serif;letter-spacing:.2em;color:var(--gold)}
+.tier h2{font:600 54px Cinzel,serif;letter-spacing:.08em;margin-top:6px;color:#fff}
+.tier .pts{font:600 24px Cinzel,serif;margin-top:6px}.tier .pts span{font:700 11.5px Manrope,sans-serif;letter-spacing:.14em;color:#E9D3D8;margin-left:6px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ladder div{border-radius:14px;padding:12px 14px;background:#ffffff14;font-size:13px;color:#E9D3D8}
+.ladder div b{display:block;font:600 15px Cinzel,serif;letter-spacing:.12em;color:#fff;margin-bottom:2px}
+.ladder div.on{background:#ffffff2e;outline:1.5px solid var(--gold)}
+.prog{margin-top:14px;font-size:13.5px;color:#E9D3D8}
+.prog .bar3{height:7px;border-radius:7px;background:#ffffff24;margin-top:7px;overflow:hidden}
+.prog .bar3 i{display:block;height:100%;background:var(--gold)}
+.earn div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.earn b{font:600 26px Cinzel,serif;color:var(--deeprose)}
+.earn p{font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
+.perk{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;padding:8px 0}
+.perk i{font-style:normal;color:var(--gold);font-size:16px}
+.perk.later{color:#8C8286}.perk.later i{color:#CFC4C6}
+.rw{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rw:last-child{border-bottom:0}
+.rw .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--shell);display:grid;place-items:center;font-size:22px}
+.rw .t{font-weight:700;font-size:14.5px}.rw small{display:block;color:#8C8286;font-size:13px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;border:1.5px dashed var(--rose);border-radius:16px;padding:12px 16px;background:#fff}
+.code b{font:600 24px Cinzel,serif;letter-spacing:.16em}
+.sl{display:flex;gap:16px;align-items:center}
+.sl .ph{flex:none;width:84px;height:84px;border-radius:18px;background:var(--pat) 0 0/40px,#F5C8C8;display:grid;place-items:center;font-size:30px}
+
+/* ---------- Help ---------- */
+.wa{display:flex;align-items:center;gap:16px;cursor:pointer;width:100%;text-align:left}
+.wa:hover{border-color:var(--rose)}
+.wa .ic{flex:none;width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+.qa button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14.5px}
+.qa button:hover{border-color:var(--rose)}
+.qa button span{font-size:24px}.qa button small{font-weight:600;color:#8C8286;font-size:12.5px}
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq:last-child{border-bottom:0}
+details.faq summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--rose);font-weight:800}
+details.faq[open] summary::after{content:"–"}
+details.faq p{font-size:14px;color:var(--soft);margin-top:6px}
+.quiz .q{font:600 28px "Cormorant Garamond",serif;margin:4px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px;text-align:left;cursor:pointer;font-weight:700;font-size:14.5px}
+.opts button:hover{border-color:var(--rose)}
+.opts button small{display:block;font-weight:600;color:#8C8286;font-size:12.5px}
+.steps{display:flex;gap:6px;margin-bottom:8px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--rose)}
+
+/* ---------- Dialog, chat, toast, footer ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:#1b1b1b59;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.on{opacity:1;pointer-events:auto}
+.sheet{width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--bg);border-radius:24px;padding:24px 26px 26px;box-shadow:0 30px 70px #3b232940;transform:translateY(10px);transition:transform .25s}
+.modal.on .sheet{transform:none}
+.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.shd h2{font-size:32px}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none}
+.rcpt{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;font-size:14px}
+.rcpt .lg{text-align:center;font:600 26px Cinzel,serif;letter-spacing:.1em;color:var(--rose)}
+.rcpt table{width:100%;border-collapse:collapse;margin-top:12px}
+.rcpt td{padding:6px 0;vertical-align:top;border-bottom:1px dashed var(--line)}
+.rcpt td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.rcpt td small{display:block;color:#8C8286;font-size:12px}
+.rcpt tr.tot td{border-bottom:0;padding-top:10px;font-weight:800}
+.rcpt tr.tot td:last-child{color:var(--red);font-size:17px}
+label.f{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px}
+input.f,textarea.f,select.f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:15px Manrope,sans-serif;background:#fff;color:var(--ink)}
+textarea.f.msg{font:italic 500 19px "Cormorant Garamond",serif;min-height:90px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px}
+.chk input{width:20px;height:20px;accent-color:var(--rose);flex:none;margin-top:1px}
+.chat{display:flex;flex-direction:column;gap:9px;min-height:200px;background:#EFE7DF;border-radius:16px;padding:14px}
+.msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.4}
+.msg.them{background:#fff;border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:#DCF8C6;border-bottom-right-radius:4px}
+.msg small{display:block;font-size:11px;color:#8C8286;margin-top:2px;text-align:right}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:700 12.5px Manrope,sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--rose)}
+.send{display:flex;gap:10px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:#1B1B1B;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s;z-index:80;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+footer b{font:600 18px Cinzel,serif;color:var(--ink);letter-spacing:.06em}
+
+/* Basic stacking for narrow screens (the full phone version comes next) */
+@media(max-width:900px){
+.links{order:5;width:100%;overflow-x:auto;margin-left:0}.nav .wrap{flex-wrap:wrap}.whyt{margin-left:auto}
+.hero .wrap,.split,.tier,.g2{grid-template-columns:minmax(0,1fr)}
+.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="bar">Members shop the Valentine's 2027 edition 48 hours early ♡ <a href="index.html">Back to the shop</a></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="MAMÍ shop home"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="display:block;margin-top:-3px"><g fill="none" stroke="#DA6A8A" stroke-width="3" stroke-linecap="round"><path d="M20 19c-6-9-15-9-14-3 1 5 8 5 14 3z"/><path d="M20 19c6-9 15-9 14-3-1 5-8 5-14 3z"/><path d="M19 21l-6 13M21 21l6 13"/></g><circle cx="20" cy="19.5" r="3" fill="#DA6A8A"/></svg><b>MAMÍ</b><i>MY MAMÍ</i></a>
+  <nav class="links" aria-label="My MAMÍ">
+    <button type="button" data-tab="home" aria-current="page">Home</button>
+    <button type="button" data-tab="people">My people</button>
+    <button type="button" data-tab="orders">Orders</button>
+    <button type="button" data-tab="club">Club</button>
+    <button type="button" data-tab="help">Help</button>
+  </nav>
+  <button class="whyt" id="whyBtn" type="button" aria-pressed="false"><span class="sw"></span>Why this?</button>
+  <a class="ib" href="index.html#build" aria-label="Build a new gift" title="Build a gift"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+  <button class="ib av" id="avBtn" type="button" aria-label="Your profile">M</button>
+</div></header>
+<div class="mode" id="mode" hidden></div>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="v-home" aria-label="Home">
+    <div class="band hero"><div class="wrap">
+      <div>
+        <p class="eyebrow" id="hDate"></p>
+        <h1 id="hHello"></h1>
+        <p class="lead" id="hSub"></p>
+        <div class="acts"><a class="btn" href="index.html#build">Send a new gift</a><button class="btn ghost" type="button" data-tab="people">My people</button></div>
+      </div>
+      <div>
+        <div class="occ" id="occCard"></div>
+        <div class="why"><b>Why this?</b><span><em>What:</em> her next important date, the last day to order, and one ready-made gift for it.</span><span><em>Why:</em> she never has to remember the date or the courier deadline. This is MAMÍ's next best action: the one thing she most likely needs today.</span></div>
+      </div>
+    </div></div>
+
+    <div class="band" style="padding-bottom:0"><div class="wrap split">
+      <div>
+        <div class="sec"><h2>On its way</h2><button class="lnk" type="button" data-tab="orders">All orders</button></div>
+        <div id="liveCard"></div>
+        <div class="why"><b>Why this?</b><span><em>What:</em> the live status of her latest order, one click from full tracking.</span><span><em>Why:</em> waiting is the most anxious part of the journey. Showing it first means she doesn't need to message us to ask.</span></div>
+      </div>
+      <div>
+        <div class="sec"><h2>Your club</h2></div>
+        <button class="card clubc" type="button" data-tab="club" id="clubCard"></button>
+        <div class="why"><b>Why this?</b><span><em>What:</em> her club level and points, always visible.</span><span><em>Why:</em> seeing how close the next reward is gives her one more reason to come back to MAMÍ instead of a random shop.</span></div>
+      </div>
+    </div></div>
+
+    <div class="band"><div class="wrap">
+      <div class="sec"><h2>Picked for you</h2><span class="mut" style="font-size:14px">Based on your people and what they already have</span></div>
+      <div class="g3" id="recs"></div>
+      <div class="why"><b>Why this?</b><span><em>What:</em> ready-made gift ideas for the people she buys for, built from their tastes and past gifts.</span><span><em>Why:</em> it removes the hardest part ("what do I get her?") and never suggests something that person already received.</span></div>
+    </div></div>
+  </section>
+
+  <!-- ================= PEOPLE ================= -->
+  <section class="view" id="v-people" aria-label="My people">
+    <div class="band"><div class="wrap">
+      <h2>My people</h2>
+      <p class="lead">Everyone you gift, their dates and what they love. One click to send.</p>
+      <div class="split" style="margin-top:26px">
+        <div>
+          <div class="g3" id="pplGrid"></div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> saved recipients with address, tastes and every past gift.</span><span><em>Why:</em> MAMÍ's buyer and recipient are different people. Saving them makes the next gift one click, avoids repeats, and builds a relationship asset: the more she saves, the more useful MAMÍ becomes.</span></div>
+          <p class="consent">🔒 <span>Your people never hear from us. Their details are only used to deliver your gifts, and you can delete them any time.</span></p>
+        </div>
+        <div>
+          <div class="card"><div class="sec" style="margin-bottom:4px"><h3 style="font-size:26px">Coming up</h3><span class="mut" style="font-size:12.5px">Reminder 7 days before</span></div><ul class="cal" id="calList"></ul></div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> an occasion calendar with a reminder a week before each date.</span><span><em>Why:</em> gifting repeats on known dates. A timely reminder turns a Valentine's buyer into a Mother's Day buyer, MAMÍ's main repeat-purchase driver.</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= ORDERS ================= -->
+  <section class="view" id="v-orders" aria-label="Orders">
+    <div class="band"><div class="wrap">
+      <h2>Orders</h2>
+      <div class="g2" style="margin-top:26px;align-items:start">
+        <div>
+          <div class="sec"><h3 style="font-size:26px">On its way</h3></div>
+          <div id="trackCard"></div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> step-by-step tracking with surprise mode and quick fixes.</span><span><em>Why:</em> it keeps the MAMÍ Promise ("Tracking as soon as it ships") and reassures her the surprise is safe. Fixing things herself saves her a message and saves MAMÍ time.</span></div>
+        </div>
+        <div>
+          <div class="sec"><h3 style="font-size:26px">Past gifts</h3><span class="mut" style="font-size:13px" id="pastSum"></span></div>
+          <div id="pastOrders"></div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> purchase history with receipts, "Buy again" two ways, and a quick reaction plus a 0–10 score.</span><span><em>Why:</em> gifts are rarely repeated to the same person, so "Buy again" means <em>this box for someone new</em> or <em>something new for her</em>. The reaction and the score are MAMÍ's Voice of the Customer, and her answer updates that person's tastes.</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= CLUB ================= -->
+  <section class="view" id="v-club" aria-label="MAMÍ Club">
+    <div class="band"><div class="wrap">
+      <div class="tier" id="tierCard"></div>
+      <div class="why"><b>Why this?</b><span><em>What:</em> a three-level club named after MAMÍ's rose print: Bud, Bloom, Rose.</span><span><em>Why:</em> levels reward her for coming back, not just for spending a lot. The names are MAMÍ's own, so they never get mixed up with the Petite, Signature and Luxe sizes.</span></div>
+
+      <div class="g2" style="margin-top:34px;align-items:start">
+        <div>
+          <div class="sec"><h2>Earn points</h2></div>
+          <div class="g2 earn" style="gap:12px">
+            <div><b>1 pt</b><p>for every €1 you spend on gifts</p></div>
+            <div><b>+20</b><p>for a review after delivery</p></div>
+            <div><b>+50</b><p>when a friend orders with your code</p></div>
+            <div><b>+30</b><p>for a Second Life photo of your box</p></div>
+          </div>
+          <div class="sec" style="margin-top:28px"><h2 id="perkTitle">Your perks</h2></div>
+          <div class="card" id="perks"></div>
+        </div>
+        <div>
+          <div class="sec"><h2>Use your points</h2></div>
+          <div class="card" id="rewards" style="padding-top:6px;padding-bottom:6px"></div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> rewards she can actually feel: free initials, a free box colour, free delivery.</span><span><em>Why:</em> the card message is already free, so it can't be a reward. Each reward was checked against MAMÍ's profit model and costs us between €0 and €5.70.</span></div>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-top:34px;align-items:start">
+        <div>
+          <div class="sec"><h2>Share the love</h2></div>
+          <div class="card">
+            <p style="font-size:15px">Your friends get <b>€4 off</b> their first MAMÍ gift. You get <b>50 points</b> when it's delivered. Every box you send carries your code too, so the person who receives it can use it.</p>
+            <div class="code"><b id="refCode"></b><button class="btn sm" type="button" id="copyCode">Copy</button></div>
+          </div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> a personal referral code, also printed on the card inside every box.</span><span><em>Why:</em> happy customers are MAMÍ's best and cheapest marketing. The discount stays small (€4) because a Signature gift makes about €15.88.</span></div>
+        </div>
+        <div>
+          <div class="sec"><h2>Second Life</h2></div>
+          <div class="card sl">
+            <span class="ph">📷</span>
+            <span class="grow"><b>Show us how the box lives on</b><br><span class="soft" style="font-size:14px">Did the box become a makeup organiser or a desk drawer? Share a photo and earn 30 points.</span><br><button class="lnk" type="button" id="slBtn" style="margin-top:8px">Upload a photo</button><input type="file" id="slFile" accept="image/*" hidden></span>
+          </div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> points for showing the keepsake box reused as an organiser.</span><span><em>Why:</em> it proves the promise "A gift she'll love. An organiser she'll keep.", rewards sustainability, and gives MAMÍ real customer photos for Instagram.</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= HELP ================= -->
+  <section class="view" id="v-help" aria-label="Help">
+    <div class="band"><div class="wrap">
+      <h2>How can we help?</h2>
+      <div class="g2" style="margin-top:26px;align-items:start">
+        <div>
+          <button class="card wa" type="button" data-sheet="chat">
+            <span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg></span>
+            <span class="grow"><b style="font-size:16px">Chat with MAMÍ on WhatsApp</b><br><span class="mut" style="font-size:13.5px">English or Spanish · we reply within 24 hours</span></span><span style="color:var(--rose);font-weight:800;font-size:20px">›</span>
+          </button>
+          <div class="why"><b>Why this?</b><span><em>What:</em> one click to a real person, in her language.</span><span><em>Why:</em> it keeps the MAMÍ Promise "With quick replies". Gifts have deadlines, so fast human help matters more than a long FAQ.</span></div>
+          <div class="sec" style="margin-top:26px"><h3 style="font-size:26px">Fix it yourself</h3></div>
+          <div class="g2 qa" style="gap:12px">
+            <button type="button" data-sheet="addr"><span>📍</span>Change an address<small>Until the gift ships</small></button>
+            <button type="button" data-sheet="msgEdit"><span>✍️</span>Edit a card message<small>Until it's packed</small></button>
+            <button type="button" data-sheet="ret"><span>↩️</span>Start a return<small>Within 14 days of delivery</small></button>
+            <button type="button" data-sheet="dmg"><span>📸</span>Arrived damaged?<small>Send a photo, we replace it</small></button>
+          </div>
+        </div>
+        <div>
+          <div class="card quiz" id="quiz"></div>
+          <div class="why"><b>Why this?</b><span><em>What:</em> a three-question "Help me choose" quiz that ends in a ready gift.</span><span><em>Why:</em> many buyers (boyfriends, brothers, dads) don't know what she'd like. Three clicks turn "no idea" into a gift, so they don't give up.</span></div>
+        </div>
+      </div>
+      <div class="sec" style="margin-top:34px"><h3 style="font-size:26px">Quick answers</h3></div>
+      <div class="card" style="padding-top:8px;padding-bottom:8px">
+        <details class="faq"><summary>When will my gift arrive?</summary><p>On the date you chose at checkout. Madrid takes 3 business days (or the next business day with rush, if you order by 14:00), mainland Spain 5.</p></details>
+        <details class="faq"><summary>Does she see the price?</summary><p>Never. With surprise mode she gets no messages and no price. She only finds out at the door.</p></details>
+        <details class="faq"><summary>What can I return?</summary><p>Items within 14 days of delivery. Perfume, hand cream and earrings only with the seal unopened. Planners with initials can't be returned. Damaged or faulty items are always replaced.</p></details>
+        <details class="faq"><summary>How do points work?</summary><p>1 point for every €1 you spend on gifts, plus points for reviews, Second Life photos and referrals. Points never expire as long as you order at least once a year.</p></details>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer><b>MAMÍ</b><span>Curated gifting studio · Madrid, Spain · <a href="index.html">Shop</a></span><span>MAMÍ is a fictional brand created for a Master's marketing project. All customers, orders and data in My MAMÍ are made up.</span></footer>
+
+<div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Details" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROSE=c=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72"><g fill="none" stroke="${c}" stroke-width="1.15" stroke-linecap="round"><g transform="translate(18 16)"><path d="M0 0c0-2 2-3 3.5-2s1 4-1.5 4.5-5-1-5-4 3-6.5 7-6 6.5 3.5 5.5 7.5-5 7-9 5.5-6-5-4.5-9"/><path d="M-8 3c-1 6 3 10 8 10s9.5-4 9-10"/><path d="M-6 9c-3 2-7 1-8-2 3-2 6-1 8 2z"/><path d="M5 12.5c2 3 6 4 8 2-1-3-5-4-8-2z"/></g><g transform="translate(52 50) scale(0.8)"><path d="M0 0c0-2 2-3 3.5-2s1 4-1.5 4.5-5-1-5-4 3-6.5 7-6 6.5 3.5 5.5 7.5-5 7-9 5.5-6-5-4.5-9"/><path d="M-8 3c-1 6 3 10 8 10s9.5-4 9-10"/><path d="M-6 9c-3 2-7 1-8-2 3-2 6-1 8 2z"/><path d="M5 12.5c2 3 6 4 8 2-1-3-5-4-8-2z"/></g></g></svg>`);
+document.documentElement.style.setProperty('--pat',`url("${ROSE('#B5737F')}")`);
+document.documentElement.style.setProperty('--patg',`url("${ROSE('#C9A96E')}")`);
+
+/* ---------- Same names, colours and prices as index.html ---------- */
+const COLS={pink:{n:'Signature Pink',b:'#F5C8C8',l:'#F9D9D7',r:'#E2A3A3'},blue:{n:'Celeste',b:'#BFD7EA',l:'#D3E4F1',r:'#E2A3A3'},green:{n:'Pistachio',b:'#C7E3CF',l:'#D8ECDD',r:'#E2A3A3'},floral:{n:'White Floral',b:'#FFFFFF',l:'#FFFFFF',r:'#F2A0B5'},yellow:{n:'Butter',b:'#F6E3A1',l:'#F9EBBE',r:'#E2A3A3'},red:{n:'Red Edition',b:'#AA151B',l:'#C02A31',r:'#FFFFFF'},black:{n:'Pink Noir',b:'#1B1B1B',l:'#2E2A2B',r:'#F2A0B5'}};
+const INAME={planner:'Eldest Daughter Planner',pajama:'Pyjama set',candle:'Scented candle',perfume:'Perfume',jewel:'Jewellery',spray:'Room & linen spray',cream:'Hand cream',plush:'Plushie'};
+const OCCN={birthday:'Birthday',anniversary:'Anniversary',graduation:'Graduation',valentines:"Valentine's",christmas:'Christmas',justbecause:'Just because',thanks:'Thank you',sorry:'Sorry',sick:'Get well soon',giveaway:'Giveaway'};
+const SIZEN={petite:'Petite',signature:'Signature',luxe:'Luxe'};
+const fmt=n=>'€'+Number(n).toFixed(2);
+const bx=(c,big)=>{const k=COLS[c]||COLS.pink;return `<span class="bx${big?' big':''}${c==='floral'?' wf':''}" style="--b:${k.b};--l:${k.l};--r:${k.r}" aria-hidden="true"></span>`};
+const bagSvg=(w=48)=>`<svg class="bag" viewBox="0 0 40 44" width="${w}" height="${Math.round(w*1.1)}" aria-hidden="true"><path d="M13 14c0-9 14-9 14 0" fill="none" stroke="#DA6A8A" stroke-width="2.6" stroke-linecap="round"/><rect x="5" y="13" width="30" height="29" rx="3" fill="#F5C8C8" stroke="#E2A3A3"/><rect x="5" y="13" width="30" height="6" fill="#F8D3D3"/><path d="M20 27c-2.4-3.2-6.6-3.4-6-.4.4 1.8 3.6 1.6 6 .4zm0 0c2.4-3.2 6.6-3.4 6-.4-.4 1.8-3.6 1.6-6 .4z" fill="#fff"/></svg>`;
+const pic=(size,col,big)=>size==='petite'?bagSvg(big?64:48):bx(col,big);
+
+/* ---------- Dates ---------- */
+const D=s=>new Date(s+'T12:00');
+const fD=(d,o)=>d.toLocaleDateString('en-GB',o);
+const longD=d=>fD(d,{weekday:'long',day:'numeric',month:'long'});
+const shortD=d=>fD(d,{weekday:'short',day:'numeric',month:'short'});
+const dayMon=d=>fD(d,{day:'numeric',month:'long'});
+const days=(a,b)=>Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+function addBiz(d,k){const x=new Date(d);let a=0;const s=k<0?-1:1;while(a<Math.abs(k)){x.setDate(x.getDate()+s);const w=x.getDay();if(w&&w<6)a++}return x}
+function firstSunMay(y){const d=new Date(y,4,1,12);while(d.getDay())d.setDate(d.getDate()+1);return d}
+function nextOf(m,day,from){let d=new Date(from.getFullYear(),m,day,12);if(days(from,d)<0)d=new Date(from.getFullYear()+1,m,day,12);return d}
+function deliverBy(d,xmas){let x=new Date(d);if(xmas)x.setDate(24);while(x.getDay()===0||x.getDay()===6)x.setDate(x.getDate()-1);return x}
+
+/* ---------- Demo account: Mía Toretto after 3 gifts (story date 20 April 2027) ---------- */
+function demoState(){return{
+ demo:true,today:D('2027-04-20'),name:'Mía',full:'Mía Toretto',email:'mia.toretto@example.com',since:'January 2027',tier:1,points:170,gifts:3,code:'MIA-ROSE',
+ occ:{t:"Mother's Day",who:'Mom',date:D('2027-05-02'),by:D('2027-04-27'),zone:'Madrid',arrive:D('2027-04-30'),rec:'rec-mom'},
+ active:{no:'MAMI-1118',to:'Ana',occ:'Just because',size:'petite',col:'pink',paid:D('2027-04-15'),packed:D('2027-04-16'),shipped:D('2027-04-19'),date:D('2027-04-22'),zone:'Mainland Spain · home delivery',city:'Valencia',surprise:true,msg:'No reason. Just thinking of you.',lines:[['Petite gift','',25.9],['Plushie','Lamb',0],['Hand cream','Blush peony',0],['Petite bag · Signature Pink','',0]],fee:6.9},
+ past:[
+  {no:'MAMI-1042',to:'Daniela',occ:"Valentine's",size:'signature',col:'red',paid:D('2027-02-08'),date:D('2027-02-12'),zone:'Madrid · home delivery',msg:"Happy Valentine's to my favourite person!",lines:[['Signature gift','',38.9],['Perfume','Blair',5],['Plushie','Bunny',0],['Jewellery','Necklace · 45 cm',6],['Keepsake box · Red Edition','',3]],fee:0,react:'loved',nps:10,review:true},
+  {no:'MAMI-1007',to:'Sofía',occ:'Birthday',size:'signature',col:'pink',paid:D('2027-01-22'),date:D('2027-01-28'),zone:'Madrid · home delivery',msg:"Happy birthday to the one who remembers everyone else's! Today is all yours.",lines:[['Signature gift','',38.9],['Eldest Daughter Planner','Signature Pink',0],['Scented candle','Winter · Vanilla',0],['Perfume','Serena',5],['Keepsake box · Signature Pink','',0]],fee:3.9,react:null,nps:null}],
+ people:[
+  {id:'mom',n:'Mom',full:'Carmen',rel:'Mother',city:'Madrid',bg:'#F5C8C8',next:"Mother's Day · 2 May",loves:['Vanilla','Candles','Cosy nights','Signature Pink'],had:[],note:"No MAMÍ gift yet. Mía added her herself."},
+  {id:'sofia',n:'Sofía',full:'Sofía',rel:'Sister, 21',city:'Madrid',bg:'#BFD7EA',next:'Birthday · 28 Jan',loves:['Perfume','Planning everything','Pastels'],had:['Eldest Daughter Planner','Scented candle','Perfume · Serena'],note:'Birthday saved from her January order.'},
+  {id:'ana',n:'Ana',full:'Ana',rel:'Sister, 18',city:'Valencia',bg:'#C7E3CF',next:'Birthday · 9 Jun',loves:['Plushies','Floral scents','Studying late'],had:['Plushie · Lamb','Hand cream · Blush peony'],note:'A gift is on its way to her.'},
+  {id:'dani',n:'Daniela',full:'Daniela',rel:'Best friend',city:'Madrid',bg:'#F6E3A1',next:'Birthday · 21 Jul',loves:['Gold jewellery','Red','Going out'],had:['Perfume · Blair','Plushie · Bunny','Jewellery · Necklace'],note:"Loved her Valentine's box 😍"}],
+ cal:[
+  {d:D('2027-05-02'),t:"Mother's Day",sub:'Mom · reminder on 25 April',on:true},
+  {d:D('2027-06-09'),t:'Ana turns 19',sub:'Ana',on:true},
+  {d:D('2027-07-21'),t:"Daniela's birthday",sub:'Daniela',on:true},
+  {d:D('2027-09-14'),t:"Mom's birthday",sub:'Mom',on:true},
+  {d:D('2028-01-28'),t:"Sofía's birthday",sub:'Sofía',on:false}],
+ recs:[
+  {id:'rec-mom',p:'mom',for:"For Mom · Mother's Day",n:'Signature in Signature Pink',size:'signature',col:'pink',items:['Eldest Daughter Planner','Scented candle · Winter · Vanilla','Hand cream · Vanilla sugar'],price:38.9,why:'She loves vanilla and cosy nights, and this is her first MAMÍ gift.'},
+  {id:'rec-ana',p:'ana',for:'For Ana · Birthday, 9 June',n:'Luxe in Celeste',size:'luxe',col:'blue',items:['Eldest Daughter Planner','Pyjama set · Hearts','Room & linen spray · Slumber','Scented candle · Spring · Floral','Hand cream · Almond blossom'],price:65.9,why:'For late study nights. No repeats: she already has the lamb plushie and the peony cream.'},
+  {id:'rec-dani',p:'dani',for:'For Daniela · Birthday, 21 July',n:'Signature in Pink Noir',size:'signature',col:'black',items:['Jewellery · Earrings','Perfume · Emily','Scented candle · Summer · Citrus'],price:53.9,why:"She loved gold jewellery at Valentine's, so this time: earrings and a new scent."}]
+}}
+
+/* ---------- New member: built from the order she just placed on index.html ---------- */
+function memberState(o){
+ const today=new Date(),paid=o.paid?new Date(o.paid):today,date=D(o.date),g=(o.gifts&&o.gifts[0])||{},to=o.recip||o.buyer;
+ const lines=[];(o.gifts||[]).forEach(x=>(x.lines||[]).forEach(l=>lines.push(l)));
+ const had=(o.gifts||[]).flatMap(x=>(x.items||[]).map(i=>INAME[i]||i));
+ const people=[],cal=[];
+ if(o.who!=='me'){people.push({id:'r1',n:to,full:to,rel:'Added from your order',city:o.city||'',bg:'#F5C8C8',next:o.saveBday?'Birthday · '+dayMon(date):'Add her dates',loves:[],had,note:o.saveBday?'Birthday saved when you created your account.':'Add her birthday so we can remind you.'});
+  if(o.saveBday){const nb=new Date(date);nb.setFullYear(date.getFullYear()+1);cal.push({d:nb,t:`${to}'s birthday`,sub:to,on:true})}}
+ const fixed=[{t:"Valentine's Day",d:nextOf(1,14,today)},{t:"Mother's Day",d:(()=>{let d=firstSunMay(today.getFullYear());if(days(today,d)<0)d=firstSunMay(today.getFullYear()+1);return d})()},{t:'Christmas',d:nextOf(11,25,today),x:1}];
+ fixed.forEach(f=>cal.push({d:f.d,t:f.t,sub:'For everyone you love',on:true,x:f.x}));
+ cal.sort((a,b)=>a.d-b.d);
+ let pick=null;for(const c of cal){const arr=deliverBy(c.d,c.x),by=addBiz(arr,-3);if(days(today,by)>=0){pick={t:c.t,who:c.sub==='For everyone you love'?'':c.sub,date:c.d,by,arrive:arr,zone:'Madrid',rec:'rec-occ'};break}}
+ const inc=['planner','candle','spray','cream','plush'],gi=(o.gifts||[]).flatMap(x=>x.items||[]),fresh=inc.filter(i=>!gi.includes(i)).slice(0,3);let fx=0;['perfume','jewel'].forEach(i=>{if(fresh.length<3&&!gi.includes(i)){fresh.push(i);fx+=i==='perfume'?5:6}});
+ const recs=[];
+ if(pick){const v=/Valentine/.test(pick.t),m=/Mother/.test(pick.t),bd=/birthday/.test(pick.t);recs.push(v?{id:'rec-occ',for:"For Valentine's",n:'Signature in Red Edition',size:'signature',col:'red',items:['Perfume · Emily','Plushie · Bunny','Jewellery · Bracelet'],price:52.9,why:"MAMÍ's Valentine's favourite. Members can order 48 hours early."}:m?{id:'rec-occ',for:"For Mother's Day",n:'Signature in Signature Pink',size:'signature',col:'pink',items:['Eldest Daughter Planner','Scented candle · Winter · Vanilla','Hand cream · Vanilla sugar'],price:38.9,why:'A calm, cosy box for the woman who did it all.'}:bd?{id:'rec-occ',for:`For ${pick.t}`,n:'Signature in White Floral',size:'signature',col:'floral',items:fresh.map(i=>INAME[i]),price:38.9+fx,why:'All new: nothing from the last gift you sent her.'}:{id:'rec-occ',for:`For ${pick.t}`,n:'Signature in Red Edition',size:'signature',col:'red',items:['Pyjama set · Candy cane','Scented candle · Winter · Vanilla','Plushie · Bear'],price:50.9,why:'Cosy nights, all winter long.'})}
+ if(o.who!=='me'&&!(pick&&/birthday/.test(pick.t)))recs.push({id:'rec-r1',p:'r1',for:`For ${to} · next time`,n:'Signature in White Floral',size:'signature',col:'floral',items:fresh.map(i=>INAME[i]),price:38.9+fx,why:`All new for ${to}: nothing from the gift you just sent.`});
+ recs.push({id:'rec-self',for:'For you · just because',n:'Petite bag',size:'petite',col:'pink',items:['Hand cream · Milk and honey','Plushie · Bunny'],price:25.9,why:'You look after everyone. This one is for you.'});
+ if(recs.length<3)recs.splice(recs.length-1,0,{id:'rec-mday',for:"For Mother's Day",n:'Signature in Signature Pink',size:'signature',col:'pink',items:['Eldest Daughter Planner','Scented candle · Winter · Vanilla','Hand cream · Vanilla sugar'],price:38.9,why:'A calm, cosy box for the woman who did it all.'});
+ const packed=addBiz(paid,1),shipped=addBiz(date,-1)>packed?addBiz(date,-1):packed;
+ const first=(o.buyer||'').split(' ')[0]||'there';
+ return{demo:false,today,name:first,full:o.buyer||first,email:o.email||'',since:fD(today,{month:'long',year:'numeric'}),tier:0,points:Math.floor(o.sub||0),gifts:1,code:(first.normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,6)||'MAMI')+'-ROSE',
+  occ:pick,active:{no:o.no,to,occ:OCCN[g.occ]||'Gift',size:g.size||'signature',col:g.col||'pink',paid,packed,shipped,date,zone:o.zone||'',city:o.city||'',surprise:o.surprise,msg:g.msg||'',lines,fee:o.fee||0},
+  past:[],people,cal,recs,welcome:/welcome=1/.test(location.search)}
+}
+
+let member=null;try{member=JSON.parse(localStorage.getItem('mami-member')||'null')}catch(e){}
+let S=member&&member.no?memberState(member):demoState();
+const TIERS=[{n:'Bud',d:'Your first gift'},{n:'Bloom',d:'2+ gifts a year'},{n:'Rose',d:'5+ gifts a year'}];
+const REWARDS=[{ic:'✨',t:'Free gold initials on a planner',s:'Usually +€2.00',c:100},{ic:'🎀',t:'Free box colour: Celeste, Pistachio or Butter',s:'Usually +€2.00',c:150},{ic:'🚚',t:'Free delivery in mainland Spain',s:'Up to €6.90',c:250}];
+const goal=()=>S.tier===0?2:5;
+
+/* ---------- Render ---------- */
+function render(){
+ const t=S.today;
+ $('#mode').hidden=!member;
+ if(member)$('#mode').innerHTML=S.demo?`Demo: <b>Mía, a member after 3 gifts</b>. This is how My MAMÍ grows with her. <button type="button" id="modeBtn">Back to my account</button>`:`You're in <b>your new account</b>. <button type="button" id="modeBtn">Peek at a member after 3 gifts</button>`;
+ $('#avBtn').textContent=(S.name[0]||'M').toUpperCase();
+ $('#hDate').textContent=fD(t,{weekday:'long',day:'numeric',month:'long'})+(S.demo?' 2027':'');
+ $('#hHello').innerHTML=S.welcome?`Welcome to My MAMÍ, ${esc(S.name)} 🎀`:`Hola ${esc(S.name)} 💕`;
+ $('#hSub').innerHTML=S.welcome?`Your account is ready and ${esc(S.active.to)}'s gift is already in it. You've earned <b>${S.points} points</b>.`:S.occ?`${esc(S.occ.t)} is coming. We've got you, like always.`:`Good to see you again.`;
+ const o=S.occ,r=o&&S.recs.find(x=>x.id===o.rec);
+ $('#occCard').innerHTML=o?`<div class="top"><div class="cd"><b>${days(t,o.date)}</b><span>${days(t,o.date)===1?'day':'days'}</span></div><div class="grow"><h3>${esc(o.t)}${o.who?' · '+esc(o.who):''}</h3><p>${longD(o.date)}. Order by <b>${shortD(o.by)}</b> for ${o.zone} delivery on ${shortD(o.arrive)}.</p></div></div>${r?`<div class="sug">${pic(r.size,r.col)}<span class="grow"><b>MAMÍ suggests: ${esc(r.n)}</b><small>${esc(r.items.join(' · '))}</small></span><span class="price">${fmt(r.price)}</span></div><div style="display:flex;gap:10px;margin-top:14px"><a class="btn" href="index.html#build" style="flex:1">Build this gift</a><button class="btn ghost" type="button" data-go="${r.id}">See why</button></div>`:''}`:`<h3>No dates coming up</h3><p>Add your people's birthdays and we'll remind you a week before.</p>`;
+ const a=S.active,st=stage(a,t);
+ $('#liveCard').innerHTML=a?`<button class="card live" type="button" data-tab="orders" style="width:100%;text-align:left;cursor:pointer">${pic(a.size,a.col)}<span class="grow"><b style="font-size:16px">${esc(a.to)}'s gift · arriving ${shortD(a.date)}</b><br><span class="mut" style="font-size:13.5px">${esc(st.label)}${a.city?' · '+esc(a.city):''}${a.surprise?' · Surprise mode on 🤫':''}</span><span class="bar2"><i style="width:${st.pct}%"></i></span></span><span class="pill">${esc(st.pill)}</span></button>`:`<div class="empty"><h3>Nothing on its way</h3><p>Your next gift will show up here.</p></div>`;
+ const nx=TIERS[S.tier+1],left=goal()-S.gifts;
+ $('#clubCard').innerHTML=`<span class="t">MAMÍ CLUB</span><h3>${TIERS[S.tier].n}</h3><small>${nx?`${left} more gift${left>1?'s':''} this year to reach ${nx.n}`:'Our top level ♡'}</small><span class="pts">${S.points}<span>POINTS</span></span>`;
+ $('#recs').innerHTML=S.recs.map(recCard).join('');
+ $('#pplGrid').innerHTML=S.people.map(p=>`<button class="card per" type="button" data-sheet="person" data-arg="${p.id}"><span class="ini" style="background:${p.bg}">${esc(p.n[0])}</span><h3>${esc(p.n)}</h3><small>${esc(p.rel)}${p.city?' · '+esc(p.city):''}</small><span class="nx">${esc(p.next)}</span></button>`).join('')+`<button class="card per add" type="button" data-sheet="addPerson">＋ Add someone</button>`;
+ renderCal();
+ $('#trackCard').innerHTML=a?trackHTML(a,t):`<div class="empty"><h3>Nothing on its way</h3></div>`;
+ const tot=S.past.reduce((s,x)=>s+orderTotal(x),0);
+ $('#pastSum').textContent=S.past.length?`${S.past.length} delivered · ${fmt(tot)}`:'';
+ $('#pastOrders').innerHTML=S.past.length?S.past.map(pastHTML).join(''):`<div class="empty"><h3>Your first gift is on its way 🎀</h3><p>Once it's delivered, it moves here with its receipt and a "Buy again" button. We'll also ask how ${esc(a?a.to:'she')} liked it.</p></div>`;
+ $('#tierCard').innerHTML=`<div><p class="nm">MAMÍ CLUB</p><h2>${TIERS[S.tier].n}</h2><p class="pts">${S.points}<span>POINTS</span></p></div><div><div class="ladder">${TIERS.map((x,i)=>`<div class="${i===S.tier?'on':''}"><b>${x.n}</b>${x.d}</div>`).join('')}</div><div class="prog">${nx?`${S.gifts} of ${goal()} gifts this year · ${left} more to reach ${nx.n}`:'You reached Rose ♡'}<div class="bar3"><i style="width:${Math.min(100,S.gifts/goal()*100)}%"></i></div></div></div>`;
+ $('#perkTitle').textContent=`Your ${TIERS[S.tier].n} perks`;
+ const P=[[0,'<b>Occasion reminders</b> a week before every date you save.'],[0,'<b>Points on every gift</b>, plus extra for reviews, photos and referrals.'],[1,'<b>Early access:</b> shop seasonal editions 48 hours before everyone else.'],[2,'<b>Free gold initials</b> on every planner, and a first look at new box colours.']];
+ $('#perks').innerHTML=P.map(([lv,tx])=>`<div class="perk${lv>S.tier?' later':''}"><i>✦</i><span>${lv>S.tier?`<b>At ${TIERS[lv].n}:</b> `:''}${tx}</span></div>`).join('');
+ renderRewards();$('#refCode').textContent=S.code;
+ qa=[];quiz();
+}
+function stage(a,t){if(!a)return{};const d=[a.paid,a.packed,a.shipped];let k=0;d.forEach((x,i)=>{if(days(x,t)>=0)k=i+1});return{k,label:['Being prepared','Paid','Packed by hand','Shipped'][k],pill:k>=3?'On its way':k===2?'Packed':'Being prepared',pct:[10,25,50,78][k]}}
+function trackHTML(a,t){const s=stage(a,t),steps=[['Paid',`${longD(a.paid)} · delivery date confirmed`],['Packed by hand',`${longD(a.packed)} · card message printed`],['Shipped',`${longD(a.shipped)} · courier tracking starts`],[`Arriving ${longD(a.date)}`,`${a.city&&!a.zone.startsWith(a.city)?esc(a.city)+' · ':''}${esc(a.zone)}`]];
+ const canMsg=days(t,a.packed)>0,canAddr=days(t,a.shipped)>0;
+ return `<div class="card"><div class="ord"><div class="hd">${pic(a.size,a.col)}<div class="grow"><h3>For ${esc(a.to)} · ${esc(a.occ)}</h3><p class="meta">#${esc(a.no)} · ${SIZEN[a.size]||''} · ${fmt(orderTotal(a))}</p></div><span class="pill">${s.pill}</span></div></div>
+ <ol class="track">${steps.map((x,i)=>`<li class="${i<s.k?'ok':i===s.k?'now':''}"><b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ol>
+ ${a.surprise?`<div class="surprise"><span style="font-size:20px">🤫</span><span><b>SURPRISE MODE IS ON</b>${esc(a.to)} gets no messages and sees no price. She only finds out at the door. You get every update on WhatsApp.</span></div>`:''}
+ <div class="acts2"><button type="button" data-sheet="msgEdit">✍️<span>Card message<small>${canMsg?'Editable until packing':'Locked: already printed'}</small></span></button><button type="button" data-sheet="addr">📍<span>Address<small>${canAddr?'Editable until it ships':'Locked: already shipped'}</small></span></button><button type="button" data-sheet="receipt" data-arg="active">🧾<span>Receipt<small>View or save as PDF</small></span></button></div></div>`}
+const orderTotal=o=>o.lines.reduce((s,l)=>s+(+l[2]||0),0)+(o.fee||0);
+function pastHTML(o,i){const fb=o.react?`<p class="fbok">${o.react==='loved'?'😍 She loved it':o.react==='liked'?'🙂 She liked it':'😕 Not quite'}${o.nps!=null?` · You scored us ${o.nps}/10`:''}${o.review?' · Review +20 pts':''}</p>`:
+ `<div class="react" data-fb="${i}"><p>Did ${esc(o.to)} love it?</p><div class="emo"><button type="button" data-r="loved"><span>😍</span>Loved it</button><button type="button" data-r="liked"><span>🙂</span>Liked it</button><button type="button" data-r="meh"><span>😕</span>Not quite</button></div></div>`;
+ return `<div class="card ord"><div class="hd">${pic(o.size,o.col)}<div class="grow"><h3>For ${esc(o.to)} · ${esc(o.occ)}</h3><p class="meta">#${esc(o.no)} · ${SIZEN[o.size]} · delivered ${shortD(o.date)}</p></div><span class="pill ok">Delivered</span></div>
+ <div class="row" style="margin-top:12px;font-size:14px"><span class="price">${fmt(orderTotal(o))}</span><span class="grow"></span><button class="lnk" type="button" data-sheet="receipt" data-arg="${i}">View receipt</button></div>
+ <div class="again"><a class="btn ghost sm" href="index.html#build">Send this box to someone new</a><a class="btn sm" href="index.html#build">Send ${esc(o.to)} something new</a></div>${fb}</div>`}
+function recCard(r){return `<div class="card rec" id="${r.id}"><span class="for">${esc(r.for)}</span><div class="row">${pic(r.size,r.col)}<h3 class="grow">${esc(r.n)}</h3></div><ul>${r.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p class="because">💡 ${esc(r.why)}</p><div class="ft"><span class="price">${fmt(r.price)}</span><a class="btn sm" href="index.html#build">Build this gift</a></div></div>`}
+function renderCal(){$('#calList').innerHTML=S.cal.length?S.cal.map((c,i)=>`<li><span class="dt"><b>${c.d.getDate()}</b><span>${fD(c.d,{month:'short'}).toUpperCase()}</span></span><span class="grow"><span class="t">${esc(c.t)}</span><small>${esc(c.sub)} · in ${days(S.today,c.d)} days</small></span><button class="bell" type="button" data-bell="${i}" aria-pressed="${c.on}">${c.on?'🔔 On':'🔕 Off'}</button></li>`).join(''):'<li class="mut">No dates yet.</li>'}
+function renderRewards(){$('#rewards').innerHTML=REWARDS.map((r,i)=>`<div class="rw"><span class="ic">${r.ic}</span><span class="grow"><span class="t">${r.t}</span><small>${r.s} · <b>${r.c} pts</b></small></span>${S.points>=r.c?`<button class="btn sm" type="button" data-rw="${i}">Use</button>`:`<button class="btn sm" type="button" disabled>${r.c-S.points} to go</button>`}</div>`).join('')}
+
+/* ---------- Tabs and events ---------- */
+function tab(k){$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));$$('.links button').forEach(x=>{if(x.dataset.tab===k)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});window.scrollTo({top:0});history.replaceState(null,'',location.pathname+location.search+'#'+k)}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#modal'))return;
+ const tb=e.target.closest('[data-tab]');if(tb){tab(tb.dataset.tab);return}
+ const sh=e.target.closest('[data-sheet]');if(sh){openSheet(sh.dataset.sheet,sh.dataset.arg);return}
+ const g=e.target.closest('[data-go]');if(g){const el=document.getElementById(g.dataset.go);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.animate([{boxShadow:'0 0 0 3px #DA6A8A'},{boxShadow:'0 0 0 0 #DA6A8A00'}],{duration:1600})}return}
+ if(e.target.id==='modeBtn'){S=S.demo?memberState(member):demoState();S.welcome=false;render();tab('home');toast(S.demo?'Showing Mía, a member after 3 gifts':'Back to your account');return}
+ const bl=e.target.closest('[data-bell]');if(bl){const c=S.cal[bl.dataset.bell];c.on=!c.on;renderCal();toast(c.on?`We'll remind you a week before ${c.t}`:'Reminder off');return}
+ const rw=e.target.closest('[data-rw]');if(rw){const r=REWARDS[rw.dataset.rw];S.points-=r.c;render();tab('club');toast(`Saved for your next gift: ${r.t.toLowerCase()} ✨`);return}
+ const rr=e.target.closest('[data-r]');if(rr){const box=rr.closest('[data-fb]'),o=S.past[box.dataset.fb];o.react=rr.dataset.r;
+  box.innerHTML=`<p>${o.react==='meh'?"Sorry about that. We'll suggest something different next time.":`Thank you! We saved that to ${esc(o.to)}'s tastes 💕`}</p><p class="soft" style="font-size:13.5px;font-weight:600;margin-top:10px">How likely are you to recommend MAMÍ to a friend?</p><div class="nps">${[...Array(11).keys()].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')}</div><div class="npsl"><span>Not likely</span><span>Very likely</span></div>`;return}
+ const nn=e.target.closest('[data-n]');if(nn){const box=nn.closest('[data-fb]'),o=S.past[box.dataset.fb];o.nps=+nn.dataset.n;const s=o.nps;
+  box.innerHTML=`<p class="fbok" style="margin-top:0">Score saved: ${s}/10</p>`+(s>=9?`<p style="font-size:14px;margin-top:6px">Thank you ♡ Want to share your code with a friend? They get €4 off.</p><button class="btn sm rose" type="button" data-tab="club" style="margin-top:10px">Share my code</button>`:s>=7?`<label class="f">What would make it a 10?</label><textarea class="f" style="min-height:70px"></textarea><button class="btn sm" type="button" data-thanks style="margin-top:10px">Send</button>`:`<p style="font-size:14px;margin-top:6px">We're sorry. The founder will message you on WhatsApp within 24 hours to make it right.</p>`);toast('Thanks for telling us ♡');return}
+ if(e.target.closest('[data-thanks]')){e.target.closest('[data-fb]').innerHTML='<p class="fbok" style="margin-top:0">Thank you, we read every answer ♡</p>';return}
+});
+$('#whyBtn').addEventListener('click',e=>{const on=document.body.classList.toggle('whyon');e.currentTarget.setAttribute('aria-pressed',on);toast(on?'Notes on: every element now explains itself ♡':'Notes off')});
+$('#avBtn').addEventListener('click',()=>openSheet('profile'));
+$('#copyCode').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(S.code).catch(()=>{});toast('Code copied: '+S.code)});
+$('#slBtn').addEventListener('click',()=>$('#slFile').click());
+$('#slFile').addEventListener('change',e=>{if(e.target.files.length){toast('Photo received! 30 points after a quick check ♡');$('#slBtn').textContent='Photo sent ✓ · pending check';$('#slBtn').disabled=true}});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- Help me choose quiz ---------- */
+const QZ=[{q:'Who is it for?',o:[['Mom','or another mother figure'],['Sister','younger or older'],['Girlfriend','or wife'],['Friend','or classmate']]},
+ {q:"What's her vibe?",o:[['Cosy homebody','candles, pyjamas, slow mornings'],['Always busy','plans, lists, a full calendar'],['Glam','perfume, gold, nights out'],['Soft and sweet','plushies and handwritten notes']]},
+ {q:"What's your budget?",o:[['Under €30','Petite, 2 items'],['€30 to €45','Signature, 3 items'],['€45 or more','Luxe, 5 items']]}];
+let qa=[];
+function quiz(){const i=qa.length,el=$('#quiz');
+ if(i<QZ.length){el.innerHTML=`<p class="eyebrow">Help me choose</p><div class="steps" style="margin-top:10px">${QZ.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><p class="mut" style="font-size:13px">Question ${i+1} of 3</p><p class="q">${QZ[i].q}</p><div class="opts">${QZ[i].o.map((o,k)=>`<button type="button" data-qa="${k}">${o[0]}<small>${o[1]}</small></button>`).join('')}</div>`;return}
+ const vibe=qa[1],bud=qa[2],size=['petite','signature','luxe'][bud],n=[2,3,5][bud];
+ const pool=[['Scented candle · Winter · Vanilla','Pyjama set · Floral','Room & linen spray · Cashmere'],['Eldest Daughter Planner','Scented candle · Spring · Floral','Hand cream · Milk and honey'],['Perfume · Emily','Jewellery · Earrings','Scented candle · Summer · Citrus'],['Plushie · Bear','Hand cream · Vanilla sugar','Scented candle · Spring · Floral']][vibe];
+ let items=pool.slice(0,Math.min(n,3));if(n===5)items=items.concat(['Room & linen spray · Moonlight','Eldest Daughter Planner','Hand cream · Blush peony','Plushie · Lamb'].filter(x=>!items.some(y=>y.split(' · ')[0]===x.split(' · ')[0]))).slice(0,5);
+ const col=size==='petite'?'pink':[['pink','pink','floral','pink'],['blue','pink','black','floral'],['red','floral','black','pink'],['yellow','green','pink','pink']][qa[0]][vibe];
+ if(size==='petite'){items=items.filter(x=>!/^(Pyjama|Perfume|Jewellery)/.test(x));['Hand cream · Almond blossom','Plushie · Bunny'].forEach(x=>{if(items.length<2&&!items.some(y=>y.split(' · ')[0]===x.split(' · ')[0]))items.push(x)});items=items.slice(0,2)}
+ const add=items.reduce((s,x)=>s+(/^Pyjama/.test(x)?9:/^Perfume/.test(x)?5:/^Jewellery/.test(x)?6:0),0)+({blue:2,green:2,yellow:2,red:3,black:4}[col]||0);
+ const price=[25.9,38.9,54.9][bud]+add;
+ el.innerHTML=`<p class="eyebrow">MAMÍ suggests</p><div class="row" style="margin-top:12px">${pic(size,col,true)}<div class="grow"><h3 style="font-size:28px">${SIZEN[size]}${size==='petite'?' bag':' in '+COLS[col].n}</h3><span class="price">${fmt(price)}</span></div></div><ul style="font-size:14.5px;color:var(--soft);padding-left:18px;margin:14px 0">${items.map(x=>`<li>${x}</li>`).join('')}</ul><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="index.html#build">Build this gift</a><button class="btn ghost" type="button" id="qRe">Start again</button></div>`}
+$('#quiz').addEventListener('click',e=>{const q=e.target.closest('[data-qa]');if(q){qa.push(+q.dataset.qa);quiz()}if(e.target.id==='qRe'){qa=[];quiz()}});
+
+/* ---------- Dialogs ---------- */
+function openSheet(k,arg){let h='';const head=t=>`<div class="shd"><h2>${t}</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>`;const a=S.active,t=S.today;
+ if(k==='receipt'){const o=arg==='active'?a:S.past[arg];if(!o)return;const tot=orderTotal(o);
+  h=head('Receipt')+`<div class="rcpt"><p class="lg">MAMÍ</p><p class="mut" style="text-align:center;font-size:13px">Order #${esc(o.no)} · paid ${fD(o.paid,{day:'numeric',month:'long',year:'numeric'})} · Visa •••• 6264</p>
+  <table>${o.lines.map((l,j)=>`<tr><td>${esc(l[0])}${l[1]?`<small>${esc(l[1])}</small>`:''}</td><td>${j===0?fmt(l[2]):l[2]?'+'+fmt(l[2]):'included'}</td></tr>`).join('')}<tr><td>Delivery<small>${esc(o.zone)}</small></td><td>${o.fee?fmt(o.fee):'Free'}</td></tr><tr class="tot"><td>Total paid (incl. 21% VAT)</td><td>${fmt(tot)}</td></tr><tr><td class="mut" style="font-size:12.5px;border:0">of which VAT</td><td class="mut" style="font-size:12.5px;border:0">${fmt(tot-tot/1.21)}</td></tr></table>
+  <p style="font-size:13.5px;margin-top:8px"><b>For:</b> ${esc(o.to)} · ${arg==='active'?'arriving':'delivered'} ${longD(o.date)}<br><b>Card:</b> <i style="font-family:'Cormorant Garamond',serif;font-size:18px">“${esc(o.msg)}”</i></p></div>
+  <button class="btn ghost" type="button" id="printBtn" style="margin-top:14px;width:100%">Print / Save as PDF</button>`}
+ if(k==='person'){const p=S.people.find(x=>x.id===arg);if(!p)return;const r=S.recs.find(x=>x.p===arg);
+  h=head(esc(p.n))+`<div class="row"><span class="ini" style="width:60px;height:60px;background:${p.bg};font-size:24px">${esc(p.n[0])}</span><div><b>${esc(p.full)}</b><br><span class="mut" style="font-size:13.5px">${esc(p.rel)}${p.city?' · '+esc(p.city):''} · ${esc(p.next)}</span></div></div>
+  <p class="eyebrow" style="margin-top:18px">She loves</p><div class="tags">${p.loves.length?p.loves.map(x=>`<span>${esc(x)}</span>`).join(''):'<span>Add a few things she loves</span>'}</div>
+  <p class="eyebrow" style="margin-top:16px">Already gifted · we won't repeat these</p><div class="tags">${p.had.length?p.had.map(x=>`<span class="no">${esc(x)}</span>`).join(''):'<span>Nothing yet. Her first MAMÍ gift!</span>'}</div>
+  ${p.note?`<p class="soft" style="font-size:13.5px;margin-top:12px">${esc(p.note)}</p>`:''}
+  ${r?`<p class="eyebrow" style="margin-top:18px">MAMÍ suggests</p><div style="margin-top:8px">${recCard({...r,id:'s-'+r.id})}</div>`:''}
+  <div style="display:flex;gap:10px;margin-top:14px"><button class="btn ghost" type="button" data-toast="Address book opened (prototype)" style="flex:1">Edit details</button><a class="btn" href="index.html#build" style="flex:1">Send a gift</a></div>`}
+ if(k==='addPerson'){h=head('Add someone')+`<p class="soft" style="font-size:14px">Only what we need to send her gifts. She'll never hear from us.</p>
+  <label class="f" for="ap1">Name or nickname</label><input class="f" id="ap1" placeholder="e.g. Grandma Rosa">
+  <label class="f" for="ap2">Who is she to you?</label><input class="f" id="ap2" placeholder="e.g. Grandmother">
+  <label class="f" for="ap3">Her birthday (optional)</label><input class="f" id="ap3" type="date">
+  <label class="f" for="ap4">Things she loves (optional)</label><input class="f" id="ap4" placeholder="e.g. lavender, reading, gold">
+  <label class="chk"><input type="checkbox" checked> Remind me a week before her dates</label>
+  <button class="btn" type="button" style="margin-top:16px;width:100%" id="apSave">Save</button>`}
+ if(k==='chat'){h=head('MAMÍ · WhatsApp')+`<div class="chat" id="chat"><div class="msg them">Hola ${esc(S.name)}! 💕 How can we help today? English or Spanish, whatever you like.<small>MAMÍ</small></div></div>
+  <div class="chips">${a?`<button type="button" data-q="Where is ${esc(a.to)}'s gift?">Where is ${esc(a.to)}'s gift?</button>`:''}<button type="button" data-q="Can I change the delivery date?">Change the date</button><button type="button" data-q="¿Habláis español?">¿Habláis español?</button></div>
+  <div class="send"><input class="f" id="chatIn" placeholder="Write a message…" aria-label="Message"><button class="btn" type="button" id="chatGo">Send</button></div><p class="mut" style="font-size:12px;margin-top:8px">Prototype: no real messages are sent.</p>`}
+ if(k==='msgEdit'){const can=a&&days(t,a.packed)>0;h=head('Card message')+(a?(can?`<p class="soft" style="font-size:14px">You can change ${esc(a.to)}'s card until we pack it on ${longD(a.packed)}.</p><textarea class="f msg" id="msgTa" maxlength="220">${esc(a.msg)}</textarea><button class="btn" type="button" id="msgSave" style="margin-top:12px;width:100%">Save message</button>`:`<p class="soft" style="font-size:14px">${esc(a.to)}'s card was printed when we packed it on ${longD(a.packed)}, so it can't change anymore.</p><div class="rcpt" style="margin-top:12px;font:italic 500 21px 'Cormorant Garamond',serif">“${esc(a.msg)}”</div><p class="mut" style="font-size:13px;margin-top:10px">Next time, you can edit it here until the gift is packed.</p>`):'<p class="soft">No open orders.</p>')}
+ if(k==='addr'){const can=a&&days(t,a.shipped)>0;h=head('Change the address')+(a?(can?`<p class="soft" style="font-size:14px">You can change where ${esc(a.to)}'s gift goes until it ships on ${longD(a.shipped)}.</p><label class="f">Street and number</label><input class="f" placeholder="Calle…"><div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><div><label class="f">Postcode</label><input class="f" inputmode="numeric" maxlength="5" placeholder="28001"></div><div><label class="f">City</label><input class="f" value="${esc(a.city)}"></div></div><button class="btn" type="button" style="margin-top:14px;width:100%" data-toast="New address saved ♡" data-close>Save address</button>`:`<p class="soft" style="font-size:14px">${esc(a.to)}'s gift has already shipped, so the courier can't change it now. Message us and we'll talk to the courier for you.</p><button class="btn" type="button" data-sheet="chat" style="margin-top:14px;width:100%">Message MAMÍ</button>`):'<p class="soft">No open orders.</p>')}
+ if(k==='ret'){h=head('Start a return')+`<p class="soft" style="font-size:14px">Returns are open for 14 days after delivery.</p><div class="card" style="margin-top:12px;font-size:14px">Perfume, hand cream and earrings: only with the seal unopened. Planners with initials can't be returned. Damaged or faulty items are always replaced.</div><button class="btn ghost" type="button" data-sheet="chat" style="margin-top:14px;width:100%">Ask us about a return</button>`}
+ if(k==='dmg'){h=head('Arrived damaged?')+`<p class="soft" style="font-size:14px">So sorry! Send us a photo and we'll replace it. Dealing with the courier is on us.</p><label class="f">Which order?</label><select class="f">${[a,...S.past].filter(Boolean).map(o=>`<option>For ${esc(o.to)} · #${esc(o.no)}</option>`).join('')}</select><button class="btn" type="button" style="margin-top:14px;width:100%" data-toast="Photo sent. We'll reply within 24 hours ♡" data-close>Add a photo</button>`}
+ if(k==='profile'){h=head('Your profile')+`<div class="row"><span class="ib av" style="width:60px;height:60px;font-size:24px">${esc(S.name[0]||'M')}</span><div><b>${esc(S.full)}</b><br><span class="mut" style="font-size:13.5px">MAMÍ Club · ${TIERS[S.tier].n} · member since ${esc(S.since)}</span></div></div>
+  <label class="f">Email</label><input class="f" value="${esc(S.email)}" readonly>
+  <label class="f">Saved card</label><input class="f" value="Visa •••• 6264 (prototype)" readonly>
+  <p class="eyebrow" style="margin-top:18px">Your choices</p>
+  <label class="chk"><input type="checkbox" checked disabled> Order updates on WhatsApp (needed for delivery)</label>
+  <label class="chk"><input type="checkbox" checked> Occasion reminders for my people</label>
+  <label class="chk"><input type="checkbox" ${member&&member.marketing&&!S.demo?'checked':''}> Marketing emails: new editions and offers</label>
+  <p class="mut" style="font-size:12.5px;margin-top:10px">We only ask for what each step needs. Marketing emails are a separate choice and stay off unless you tick them.</p>
+  <div style="display:flex;gap:10px;margin-top:16px"><a class="btn ghost" href="index.html" style="flex:1">Back to the shop</a>${member?'<button class="btn ghost" type="button" id="logout" style="flex:1">Log out</button>':''}</div>`}
+ if(!h)return;$('#sheet').innerHTML=h;$('#modal').classList.add('on');setTimeout(()=>{const x=$('#sheet .x');x&&x.focus()},50)}
+function closeSheet(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'){closeSheet();return}
+ const ts=e.target.closest('[data-toast]');if(ts)toast(ts.dataset.toast);
+ const sh=e.target.closest('[data-sheet]');if(sh){openSheet(sh.dataset.sheet,sh.dataset.arg);return}
+ if(e.target.closest('[data-close]')){closeSheet();return}
+ if(e.target.id==='printBtn'){window.print();return}
+ if(e.target.id==='apSave'){const n=$('#ap1').value.trim();if(!n){$('#ap1').focus();return}const bd=$('#ap3').value;S.people.push({id:'p'+Date.now(),n,full:n,rel:$('#ap2').value.trim()||'Added by you',city:'',bg:'#F9D9D7',next:bd?'Birthday · '+dayMon(D(bd)):'Add her dates',loves:$('#ap4').value.split(',').map(x=>x.trim()).filter(Boolean),had:[],note:''});
+  if(bd){let d=D(bd);d.setFullYear(S.today.getFullYear());if(days(S.today,d)<0)d.setFullYear(S.today.getFullYear()+1);S.cal.push({d,t:`${n}'s birthday`,sub:n,on:true});S.cal.sort((x,y)=>x.d-y.d)}
+  closeSheet();render();tab('people');toast(`${n} saved to My people ♡`);return}
+ if(e.target.id==='msgSave'){S.active.msg=$('#msgTa').value.trim()||S.active.msg;closeSheet();toast('Card message saved ♡');return}
+ if(e.target.id==='logout'){localStorage.removeItem('mami-member');location.href='index.html';return}
+ const q=e.target.closest('[data-q]');if(q)say(q.dataset.q);
+ if(e.target.id==='chatGo'){const v=$('#chatIn').value.trim();if(v){say(v);$('#chatIn').value=''}}});
+$('#modal').addEventListener('keydown',e=>{if(e.target.id==='chatIn'&&e.key==='Enter'){const v=e.target.value.trim();if(v){say(v);e.target.value=''}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function say(txt){const c=$('#chat');if(!c)return;const me=document.createElement('div');me.className='msg me';me.textContent=txt;const s=document.createElement('small');s.textContent='✓✓';me.appendChild(s);c.appendChild(me);const a=S.active;
+ const ans=a&&/where/i.test(txt)?`${a.to}'s gift arrives ${longD(a.date)} 🚚${a.surprise?" Surprise mode is on, so she won't get any messages.":''}`:/date|fecha/i.test(txt)?"Of course! Which date works best? We'll check it with the courier for you.":/español|espanol|habl/i.test(txt)?'¡Claro que sí! Te ayudamos en español. ¿Qué necesitas?':'Thank you! The founder reads every message and replies within 24 hours ♡';
+ setTimeout(()=>{const m=document.createElement('div');m.className='msg them';m.textContent=ans;const s2=document.createElement('small');s2.textContent='MAMÍ';m.appendChild(s2);c.appendChild(m)},700)}
+
+render();
+{const h=location.hash.slice(1);if(['home','people','orders','club','help'].includes(h))tab(h)}
+if(/why/.test(location.search)){document.body.classList.add('whyon');$('#whyBtn').setAttribute('aria-pressed','true')}
+</script>
+</body>
+</html>
